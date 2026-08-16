@@ -13,9 +13,9 @@ Gem::Specification.new do |spec|
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.7"
   spec.metadata = {
-    "source_code_uri" => "https://github.com/flindev/boundry-api/tree/main/packages/ruby",
+    "source_code_uri" => "https://github.com/flindev/boundry-ruby",
     "documentation_uri" => "https://boundry.dev/docs/sdks/ruby",
-    "bug_tracker_uri" => "https://github.com/flindev/boundry-api/issues",
+    "bug_tracker_uri" => "https://github.com/flindev/boundry-ruby/issues",
     "rubygems_mfa_required" => "true"
   }
   spec.files = Dir["lib/**/*", "README.md", "LICENSE"]
