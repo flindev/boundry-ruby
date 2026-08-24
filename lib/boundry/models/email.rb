@@ -14,37 +14,53 @@ require 'date'
 require 'time'
 
 module Boundry
+  # An outbound email accepted by Boundry.
   class Email < ApiModelBase
     attr_accessor :object
 
+    # The unique email ID.
     attr_accessor :id
 
+    # The RFC 5322 Message-ID assigned to the email, when available.
     attr_accessor :message_id
 
+    # The sender address, with an optional display name.
     attr_accessor :from
 
+    # The primary recipient addresses.
     attr_accessor :to
 
+    # The carbon-copy recipient addresses.
     attr_accessor :cc
 
+    # The blind-carbon-copy recipient addresses.
     attr_accessor :bcc
 
+    # The addresses that receive replies to the email.
     attr_accessor :reply_to
 
+    # The email subject line.
     attr_accessor :subject
 
+    # The HTML body, or `null` when one was not supplied.
     attr_accessor :html
 
+    # The plain-text body, or `null` when one was not supplied.
     attr_accessor :text
 
+    # Custom headers supplied with the email.
     attr_accessor :headers
 
+    # Metadata tags attached to the email.
     attr_accessor :tags
 
+    # The most recent delivery event recorded for the email.
     attr_accessor :last_event
 
+    # When the email is scheduled to send, or `null` for an immediate send.
     attr_accessor :scheduled_at
 
+    # When Boundry accepted the email.
     attr_accessor :created_at
 
     # Attribute mapping from ruby-style variable name to JSON key.

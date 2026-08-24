@@ -14,11 +14,14 @@ require 'date'
 require 'time'
 
 module Boundry
+  # A cursor-paginated list of outbound emails.
   class EmailList < ApiModelBase
     attr_accessor :object
 
+    # The emails in this page.
     attr_accessor :data
 
+    # Whether more emails are available after this page.
     attr_accessor :has_more
 
     # Attribute mapping from ruby-style variable name to JSON key.

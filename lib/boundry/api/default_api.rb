@@ -3732,20 +3732,24 @@ module Boundry
       return data, status_code, headers
     end
 
+    # List emails
+    # List outbound emails for the selected regional project, ordered from newest to oldest.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 20)
-    # @option opts [String] :after 
-    # @option opts [String] :before 
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @option opts [String] :after Return emails after this email ID. Use the first ID from the current page to move toward newer results.
+    # @option opts [String] :before Return emails before this email ID. Use the last ID from the current page to move toward older results.
     # @return [EmailList]
     def list_emails(opts = {})
       data, _status_code, _headers = list_emails_with_http_info(opts)
       data
     end
 
+    # List emails
+    # List outbound emails for the selected regional project, ordered from newest to oldest.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit  (default to 20)
-    # @option opts [String] :after 
-    # @option opts [String] :before 
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @option opts [String] :after Return emails after this email ID. Use the first ID from the current page to move toward newer results.
+    # @option opts [String] :before Return emails before this email ID. Use the last ID from the current page to move toward older results.
     # @return [Array<(EmailList, Integer, Hash)>] EmailList data, response status code and response headers
     def list_emails_with_http_info(opts = {})
       if @api_client.config.debugging
