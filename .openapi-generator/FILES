@@ -41,6 +41,11 @@ lib/boundry/models/project_webhook_event.rb
 lib/boundry/models/project_webhook_event_list.rb
 lib/boundry/models/received_email.rb
 lib/boundry/models/received_email_list.rb
+lib/boundry/models/region_catalogue_entry.rb
+lib/boundry/models/region_catalogue_response.rb
+lib/boundry/models/region_demand_request.rb
+lib/boundry/models/region_request_input.rb
+lib/boundry/models/region_request_response.rb
 lib/boundry/models/segment_input.rb
 lib/boundry/models/send_batch_emails200_response.rb
 lib/boundry/models/send_batch_emails_request.rb

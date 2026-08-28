@@ -4073,6 +4073,63 @@ module Boundry
       return data, status_code, headers
     end
 
+    # List live regions and markets accepting demand requests
+    # Returns the regional catalogue and this project's existing demand requests. Only entries with status `available` can host projects; `requestable` entries are not launch commitments.
+    # @param [Hash] opts the optional parameters
+    # @return [RegionCatalogueResponse]
+    def list_regions(opts = {})
+      data, _status_code, _headers = list_regions_with_http_info(opts)
+      data
+    end
+
+    # List live regions and markets accepting demand requests
+    # Returns the regional catalogue and this project&#39;s existing demand requests. Only entries with status &#x60;available&#x60; can host projects; &#x60;requestable&#x60; entries are not launch commitments.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(RegionCatalogueResponse, Integer, Hash)>] RegionCatalogueResponse data, response status code and response headers
+    def list_regions_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.list_regions ...'
+      end
+      # resource path
+      local_var_path = '/region-requests'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RegionCatalogueResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.list_regions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#list_regions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -4687,6 +4744,74 @@ module Boundry
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#remove_contact_from_segment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Create or update a regional demand request
+    # Records product demand for one unavailable market. This is idempotent per project and market and does not reserve capacity or promise a launch.
+    # @param region_request_input [RegionRequestInput] 
+    # @param [Hash] opts the optional parameters
+    # @return [RegionRequestResponse]
+    def request_region(region_request_input, opts = {})
+      data, _status_code, _headers = request_region_with_http_info(region_request_input, opts)
+      data
+    end
+
+    # Create or update a regional demand request
+    # Records product demand for one unavailable market. This is idempotent per project and market and does not reserve capacity or promise a launch.
+    # @param region_request_input [RegionRequestInput] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(RegionRequestResponse, Integer, Hash)>] RegionRequestResponse data, response status code and response headers
+    def request_region_with_http_info(region_request_input, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.request_region ...'
+      end
+      # verify the required parameter 'region_request_input' is set
+      if @api_client.config.client_side_validation && region_request_input.nil?
+        fail ArgumentError, "Missing the required parameter 'region_request_input' when calling DefaultApi.request_region"
+      end
+      # resource path
+      local_var_path = '/region-requests'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(region_request_input)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RegionRequestResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.request_region",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#request_region\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
