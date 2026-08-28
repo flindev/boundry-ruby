@@ -28,6 +28,8 @@ module Boundry
 
     attr_accessor :languages
 
+    attr_accessor :features
+
     # Optional non-secret context.
     attr_accessor :notes
 
@@ -62,6 +64,7 @@ module Boundry
         :'monthly_volume' => :'monthly_volume',
         :'target_timeline' => :'target_timeline',
         :'languages' => :'languages',
+        :'features' => :'features',
         :'notes' => :'notes'
       }
     end
@@ -85,6 +88,7 @@ module Boundry
         :'monthly_volume' => :'String',
         :'target_timeline' => :'String',
         :'languages' => :'Array<String>',
+        :'features' => :'Array<String>',
         :'notes' => :'String'
       }
     end
@@ -147,6 +151,12 @@ module Boundry
         self.languages = nil
       end
 
+      if attributes.key?(:'features')
+        if (value = attributes[:'features']).is_a?(Array)
+          self.features = value
+        end
+      end
+
       if attributes.key?(:'notes')
         self.notes = attributes[:'notes']
       end
@@ -185,6 +195,10 @@ module Boundry
         invalid_properties.push('invalid value for "languages", number of items must be less than or equal to 10.')
       end
 
+      if !@features.nil? && @features.length > 12
+        invalid_properties.push('invalid value for "features", number of items must be less than or equal to 12.')
+      end
+
       if !@notes.nil? && @notes.to_s.length > 1000
         invalid_properties.push('invalid value for "notes", the character length must be smaller than or equal to 1000.')
       end
@@ -209,6 +223,7 @@ module Boundry
       return false unless target_timeline_validator.valid?(@target_timeline)
       return false if @languages.nil?
       return false if @languages.length > 10
+      return false if !@features.nil? && @features.length > 12
       return false if !@notes.nil? && @notes.to_s.length > 1000
       true
     end
@@ -306,6 +321,7 @@ module Boundry
           monthly_volume == o.monthly_volume &&
           target_timeline == o.target_timeline &&
           languages == o.languages &&
+          features == o.features &&
           notes == o.notes
     end
 
@@ -318,7 +334,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [region_key, requested_location, use_case, monthly_volume, target_timeline, languages, notes].hash
+      [region_key, requested_location, use_case, monthly_volume, target_timeline, languages, features, notes].hash
     end
 
     # Builds the object from hash

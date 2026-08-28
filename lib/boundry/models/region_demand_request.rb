@@ -21,6 +21,8 @@ module Boundry
 
     attr_accessor :requested_location
 
+    attr_accessor :features
+
     attr_accessor :status
 
     attr_accessor :updated_at
@@ -53,6 +55,7 @@ module Boundry
         :'id' => :'id',
         :'region_key' => :'region_key',
         :'requested_location' => :'requested_location',
+        :'features' => :'features',
         :'status' => :'status',
         :'updated_at' => :'updated_at'
       }
@@ -74,6 +77,7 @@ module Boundry
         :'id' => :'String',
         :'region_key' => :'String',
         :'requested_location' => :'String',
+        :'features' => :'Array<String>',
         :'status' => :'String',
         :'updated_at' => :'Time'
       }
@@ -120,6 +124,14 @@ module Boundry
         self.requested_location = nil
       end
 
+      if attributes.key?(:'features')
+        if (value = attributes[:'features']).is_a?(Array)
+          self.features = value
+        end
+      else
+        self.features = nil
+      end
+
       if attributes.key?(:'status')
         self.status = attributes[:'status']
       else
@@ -146,6 +158,10 @@ module Boundry
         invalid_properties.push('invalid value for "region_key", region_key cannot be nil.')
       end
 
+      if @features.nil?
+        invalid_properties.push('invalid value for "features", features cannot be nil.')
+      end
+
       if @status.nil?
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
@@ -163,6 +179,7 @@ module Boundry
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @region_key.nil?
+      return false if @features.nil?
       return false if @status.nil?
       status_validator = EnumAttributeValidator.new('String', ["received", "evaluating", "planned", "declined"])
       return false unless status_validator.valid?(@status)
@@ -218,6 +235,7 @@ module Boundry
           id == o.id &&
           region_key == o.region_key &&
           requested_location == o.requested_location &&
+          features == o.features &&
           status == o.status &&
           updated_at == o.updated_at
     end
@@ -231,7 +249,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, region_key, requested_location, status, updated_at].hash
+      [id, region_key, requested_location, features, status, updated_at].hash
     end
 
     # Builds the object from hash
