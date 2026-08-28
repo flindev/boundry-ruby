@@ -219,7 +219,7 @@ module Boundry
       monthly_volume_validator = EnumAttributeValidator.new('String', ["under_10k", "10k_100k", "100k_1m", "1m_10m", "over_10m"])
       return false unless monthly_volume_validator.valid?(@monthly_volume)
       return false if @target_timeline.nil?
-      target_timeline_validator = EnumAttributeValidator.new('String', ["exploring", "within_3_months", "within_6_months", "within_12_months"])
+      target_timeline_validator = EnumAttributeValidator.new('String', ["exploring", "within_3_months", "within_1_month", "asap"])
       return false unless target_timeline_validator.valid?(@target_timeline)
       return false if @languages.nil?
       return false if @languages.length > 10
@@ -275,7 +275,7 @@ module Boundry
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] target_timeline Object to be assigned
     def target_timeline=(target_timeline)
-      validator = EnumAttributeValidator.new('String', ["exploring", "within_3_months", "within_6_months", "within_12_months"])
+      validator = EnumAttributeValidator.new('String', ["exploring", "within_3_months", "within_1_month", "asap"])
       unless validator.valid?(target_timeline)
         fail ArgumentError, "invalid value for \"target_timeline\", must be one of #{validator.allowable_values}."
       end
