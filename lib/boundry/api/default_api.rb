@@ -19,8 +19,8 @@ module Boundry
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # @param contact_id [String] 
-    # @param segment_id [String] 
+    # @param contact_id [String]
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def add_contact_to_segment(contact_id, segment_id, opts = {})
@@ -28,8 +28,8 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
-    # @param segment_id [String] 
+    # @param contact_id [String]
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def add_contact_to_segment_with_http_info(contact_id, segment_id, opts = {})
@@ -82,24 +82,24 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param client_id [String] 
-    # @param redirect_uri [String] 
-    # @param code_challenge [String] 
+    # @param client_id [String]
+    # @param redirect_uri [String]
+    # @param code_challenge [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :scope 
-    # @option opts [String] :state 
+    # @option opts [String] :scope
+    # @option opts [String] :state
     # @return [nil]
     def authorize_o_auth(client_id, redirect_uri, code_challenge, opts = {})
       authorize_o_auth_with_http_info(client_id, redirect_uri, code_challenge, opts)
       nil
     end
 
-    # @param client_id [String] 
-    # @param redirect_uri [String] 
-    # @param code_challenge [String] 
+    # @param client_id [String]
+    # @param redirect_uri [String]
+    # @param code_challenge [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :scope 
-    # @option opts [String] :state 
+    # @option opts [String] :scope
+    # @option opts [String] :state
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def authorize_o_auth_with_http_info(client_id, redirect_uri, code_challenge, opts = {})
       if @api_client.config.debugging
@@ -211,7 +211,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def cancel_broadcast(broadcast_id, opts = {})
@@ -219,7 +219,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def cancel_broadcast_with_http_info(broadcast_id, opts = {})
@@ -268,7 +268,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Id]
     def cancel_email(email_id, opts = {})
@@ -276,7 +276,7 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Id, Integer, Hash)>] Id data, response status code and response headers
     def cancel_email_with_http_info(email_id, opts = {})
@@ -327,7 +327,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param create_api_key_request [CreateApiKeyRequest] 
+    # @param create_api_key_request [CreateApiKeyRequest]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_api_key(create_api_key_request, opts = {})
@@ -335,7 +335,7 @@ module Boundry
       nil
     end
 
-    # @param create_api_key_request [CreateApiKeyRequest] 
+    # @param create_api_key_request [CreateApiKeyRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_api_key_with_http_info(create_api_key_request, opts = {})
@@ -440,7 +440,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_input [BroadcastInput] 
+    # @param broadcast_input [BroadcastInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_broadcast(broadcast_input, opts = {})
@@ -448,7 +448,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_input [BroadcastInput] 
+    # @param broadcast_input [BroadcastInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_broadcast_with_http_info(broadcast_input, opts = {})
@@ -502,7 +502,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_input [ContactInput] 
+    # @param contact_input [ContactInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_contact(contact_input, opts = {})
@@ -510,7 +510,7 @@ module Boundry
       nil
     end
 
-    # @param contact_input [ContactInput] 
+    # @param contact_input [ContactInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_contact_with_http_info(contact_input, opts = {})
@@ -564,7 +564,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_property_input [ContactPropertyInput] 
+    # @param contact_property_input [ContactPropertyInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_contact_property(contact_property_input, opts = {})
@@ -572,7 +572,7 @@ module Boundry
       nil
     end
 
-    # @param contact_property_input [ContactPropertyInput] 
+    # @param contact_property_input [ContactPropertyInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_contact_property_with_http_info(contact_property_input, opts = {})
@@ -626,7 +626,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param create_domain_request [CreateDomainRequest] 
+    # @param create_domain_request [CreateDomainRequest]
     # @param [Hash] opts the optional parameters
     # @return [Domain]
     def create_domain(create_domain_request, opts = {})
@@ -634,7 +634,7 @@ module Boundry
       data
     end
 
-    # @param create_domain_request [CreateDomainRequest] 
+    # @param create_domain_request [CreateDomainRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Domain, Integer, Hash)>] Domain data, response status code and response headers
     def create_domain_with_http_info(create_domain_request, opts = {})
@@ -690,7 +690,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param create_domain_claim_request [CreateDomainClaimRequest] 
+    # @param create_domain_claim_request [CreateDomainClaimRequest]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_domain_claim(create_domain_claim_request, opts = {})
@@ -698,7 +698,7 @@ module Boundry
       nil
     end
 
-    # @param create_domain_claim_request [CreateDomainClaimRequest] 
+    # @param create_domain_claim_request [CreateDomainClaimRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_domain_claim_with_http_info(create_domain_claim_request, opts = {})
@@ -752,7 +752,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param segment_input [SegmentInput] 
+    # @param segment_input [SegmentInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_segment(segment_input, opts = {})
@@ -760,7 +760,7 @@ module Boundry
       nil
     end
 
-    # @param segment_input [SegmentInput] 
+    # @param segment_input [SegmentInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_segment_with_http_info(segment_input, opts = {})
@@ -814,7 +814,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param suppression_input [SuppressionInput] 
+    # @param suppression_input [SuppressionInput]
     # @param [Hash] opts the optional parameters
     # @return [Suppression]
     def create_suppression(suppression_input, opts = {})
@@ -822,7 +822,7 @@ module Boundry
       data
     end
 
-    # @param suppression_input [SuppressionInput] 
+    # @param suppression_input [SuppressionInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Suppression, Integer, Hash)>] Suppression data, response status code and response headers
     def create_suppression_with_http_info(suppression_input, opts = {})
@@ -878,7 +878,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_input [TemplateInput] 
+    # @param template_input [TemplateInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_template(template_input, opts = {})
@@ -886,7 +886,7 @@ module Boundry
       nil
     end
 
-    # @param template_input [TemplateInput] 
+    # @param template_input [TemplateInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_template_with_http_info(template_input, opts = {})
@@ -940,7 +940,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param topic_input [TopicInput] 
+    # @param topic_input [TopicInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_topic(topic_input, opts = {})
@@ -948,7 +948,7 @@ module Boundry
       nil
     end
 
-    # @param topic_input [TopicInput] 
+    # @param topic_input [TopicInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_topic_with_http_info(topic_input, opts = {})
@@ -1002,7 +1002,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_input [WebhookInput] 
+    # @param webhook_input [WebhookInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def create_webhook(webhook_input, opts = {})
@@ -1010,7 +1010,7 @@ module Boundry
       nil
     end
 
-    # @param webhook_input [WebhookInput] 
+    # @param webhook_input [WebhookInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def create_webhook_with_http_info(webhook_input, opts = {})
@@ -1064,7 +1064,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param api_key_id [String] 
+    # @param api_key_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_api_key(api_key_id, opts = {})
@@ -1072,7 +1072,7 @@ module Boundry
       data
     end
 
-    # @param api_key_id [String] 
+    # @param api_key_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_api_key_with_http_info(api_key_id, opts = {})
@@ -1174,7 +1174,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_broadcast(broadcast_id, opts = {})
@@ -1182,7 +1182,7 @@ module Boundry
       data
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_broadcast_with_http_info(broadcast_id, opts = {})
@@ -1233,7 +1233,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_contact(contact_id, opts = {})
@@ -1241,7 +1241,7 @@ module Boundry
       data
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_contact_with_http_info(contact_id, opts = {})
@@ -1292,7 +1292,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_contact_property(contact_property_id, opts = {})
@@ -1300,7 +1300,7 @@ module Boundry
       data
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_contact_property_with_http_info(contact_property_id, opts = {})
@@ -1351,7 +1351,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_domain(domain_id, opts = {})
@@ -1359,7 +1359,7 @@ module Boundry
       data
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_domain_with_http_info(domain_id, opts = {})
@@ -1410,7 +1410,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_segment(segment_id, opts = {})
@@ -1418,7 +1418,7 @@ module Boundry
       data
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_segment_with_http_info(segment_id, opts = {})
@@ -1469,7 +1469,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param suppression_id [String] 
+    # @param suppression_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_suppression(suppression_id, opts = {})
@@ -1477,7 +1477,7 @@ module Boundry
       data
     end
 
-    # @param suppression_id [String] 
+    # @param suppression_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_suppression_with_http_info(suppression_id, opts = {})
@@ -1528,7 +1528,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_template(template_id, opts = {})
@@ -1536,7 +1536,7 @@ module Boundry
       data
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_template_with_http_info(template_id, opts = {})
@@ -1587,7 +1587,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param topic_id [String] 
+    # @param topic_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_topic(topic_id, opts = {})
@@ -1595,7 +1595,7 @@ module Boundry
       data
     end
 
-    # @param topic_id [String] 
+    # @param topic_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_topic_with_http_info(topic_id, opts = {})
@@ -1646,7 +1646,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def delete_webhook(webhook_id, opts = {})
@@ -1654,7 +1654,7 @@ module Boundry
       data
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def delete_webhook_with_http_info(webhook_id, opts = {})
@@ -1705,7 +1705,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def duplicate_template(template_id, opts = {})
@@ -1713,7 +1713,7 @@ module Boundry
       nil
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def duplicate_template_with_http_info(template_id, opts = {})
@@ -1762,7 +1762,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param o_auth_token_request [OAuthTokenRequest] 
+    # @param o_auth_token_request [OAuthTokenRequest]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def exchange_o_auth_token(o_auth_token_request, opts = {})
@@ -1770,7 +1770,7 @@ module Boundry
       nil
     end
 
-    # @param o_auth_token_request [OAuthTokenRequest] 
+    # @param o_auth_token_request [OAuthTokenRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def exchange_o_auth_token_with_http_info(o_auth_token_request, opts = {})
@@ -1824,7 +1824,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_broadcast(broadcast_id, opts = {})
@@ -1832,7 +1832,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_broadcast_with_http_info(broadcast_id, opts = {})
@@ -1881,7 +1881,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_broadcast_metrics(broadcast_id, opts = {})
@@ -1889,7 +1889,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_broadcast_metrics_with_http_info(broadcast_id, opts = {})
@@ -1938,7 +1938,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_contact(contact_id, opts = {})
@@ -1946,7 +1946,7 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_contact_with_http_info(contact_id, opts = {})
@@ -1995,7 +1995,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_contact_property(contact_property_id, opts = {})
@@ -2003,7 +2003,7 @@ module Boundry
       nil
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_contact_property_with_http_info(contact_property_id, opts = {})
@@ -2052,7 +2052,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_contact_topics(contact_id, opts = {})
@@ -2060,7 +2060,7 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_contact_topics_with_http_info(contact_id, opts = {})
@@ -2109,7 +2109,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Domain]
     def get_domain(domain_id, opts = {})
@@ -2117,7 +2117,7 @@ module Boundry
       data
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Domain, Integer, Hash)>] Domain data, response status code and response headers
     def get_domain_with_http_info(domain_id, opts = {})
@@ -2168,7 +2168,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param claim_id [String] 
+    # @param claim_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_domain_claim(claim_id, opts = {})
@@ -2176,7 +2176,7 @@ module Boundry
       nil
     end
 
-    # @param claim_id [String] 
+    # @param claim_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_domain_claim_with_http_info(claim_id, opts = {})
@@ -2225,7 +2225,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Email]
     def get_email(email_id, opts = {})
@@ -2233,7 +2233,7 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Email, Integer, Hash)>] Email data, response status code and response headers
     def get_email_with_http_info(email_id, opts = {})
@@ -2284,8 +2284,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
-    # @param attachment_id [String] 
+    # @param email_id [String]
+    # @param attachment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [File]
     def get_email_attachment(email_id, attachment_id, opts = {})
@@ -2293,8 +2293,8 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
-    # @param attachment_id [String] 
+    # @param email_id [String]
+    # @param attachment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def get_email_attachment_with_http_info(email_id, attachment_id, opts = {})
@@ -2349,22 +2349,22 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param start_date [Date] 
-    # @param end_date [Date] 
-    # @param metrics [String] 
+    # @param start_date [Date]
+    # @param end_date [Date]
+    # @param metrics [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :dimensions 
+    # @option opts [String] :dimensions
     # @return [nil]
     def get_email_metrics(start_date, end_date, metrics, opts = {})
       get_email_metrics_with_http_info(start_date, end_date, metrics, opts)
       nil
     end
 
-    # @param start_date [Date] 
-    # @param end_date [Date] 
-    # @param metrics [String] 
+    # @param start_date [Date]
+    # @param end_date [Date]
+    # @param metrics [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :dimensions 
+    # @option opts [String] :dimensions
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_email_metrics_with_http_info(start_date, end_date, metrics, opts = {})
       if @api_client.config.debugging
@@ -2424,7 +2424,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [String]
     def get_email_source(email_id, opts = {})
@@ -2432,7 +2432,7 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
     def get_email_source_with_http_info(email_id, opts = {})
@@ -2483,7 +2483,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param log_id [String] 
+    # @param log_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_log(log_id, opts = {})
@@ -2491,7 +2491,7 @@ module Boundry
       nil
     end
 
-    # @param log_id [String] 
+    # @param log_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_log_with_http_info(log_id, opts = {})
@@ -2540,7 +2540,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [ReceivedEmail]
     def get_received_email(received_email_id, opts = {})
@@ -2548,7 +2548,7 @@ module Boundry
       data
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(ReceivedEmail, Integer, Hash)>] ReceivedEmail data, response status code and response headers
     def get_received_email_with_http_info(received_email_id, opts = {})
@@ -2599,8 +2599,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param received_email_id [String] 
-    # @param attachment_id [String] 
+    # @param received_email_id [String]
+    # @param attachment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [File]
     def get_received_email_attachment(received_email_id, attachment_id, opts = {})
@@ -2608,8 +2608,8 @@ module Boundry
       data
     end
 
-    # @param received_email_id [String] 
-    # @param attachment_id [String] 
+    # @param received_email_id [String]
+    # @param attachment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def get_received_email_attachment_with_http_info(received_email_id, attachment_id, opts = {})
@@ -2664,7 +2664,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [String]
     def get_received_email_source(received_email_id, opts = {})
@@ -2672,7 +2672,7 @@ module Boundry
       data
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
     def get_received_email_source_with_http_info(received_email_id, opts = {})
@@ -2723,7 +2723,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [EmailThread]
     def get_received_email_thread(received_email_id, opts = {})
@@ -2731,7 +2731,7 @@ module Boundry
       data
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(EmailThread, Integer, Hash)>] EmailThread data, response status code and response headers
     def get_received_email_thread_with_http_info(received_email_id, opts = {})
@@ -2782,7 +2782,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_segment(segment_id, opts = {})
@@ -2790,7 +2790,7 @@ module Boundry
       nil
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_segment_with_http_info(segment_id, opts = {})
@@ -2839,7 +2839,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_segment_metrics(segment_id, opts = {})
@@ -2847,7 +2847,7 @@ module Boundry
       nil
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_segment_metrics_with_http_info(segment_id, opts = {})
@@ -2896,7 +2896,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param suppression_id [String] 
+    # @param suppression_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Suppression]
     def get_suppression(suppression_id, opts = {})
@@ -2904,7 +2904,7 @@ module Boundry
       data
     end
 
-    # @param suppression_id [String] 
+    # @param suppression_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Suppression, Integer, Hash)>] Suppression data, response status code and response headers
     def get_suppression_with_http_info(suppression_id, opts = {})
@@ -2955,7 +2955,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_template(template_id, opts = {})
@@ -2963,7 +2963,7 @@ module Boundry
       nil
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_template_with_http_info(template_id, opts = {})
@@ -3012,7 +3012,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param topic_id [String] 
+    # @param topic_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_topic(topic_id, opts = {})
@@ -3020,7 +3020,7 @@ module Boundry
       nil
     end
 
-    # @param topic_id [String] 
+    # @param topic_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_topic_with_http_info(topic_id, opts = {})
@@ -3069,7 +3069,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_webhook(webhook_id, opts = {})
@@ -3077,7 +3077,7 @@ module Boundry
       nil
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_webhook_with_http_info(webhook_id, opts = {})
@@ -3126,8 +3126,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
-    # @param event_id [String] 
+    # @param webhook_id [String]
+    # @param event_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def get_webhook_event(webhook_id, event_id, opts = {})
@@ -3135,8 +3135,8 @@ module Boundry
       nil
     end
 
-    # @param webhook_id [String] 
-    # @param event_id [String] 
+    # @param webhook_id [String]
+    # @param event_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def get_webhook_event_with_http_info(webhook_id, event_id, opts = {})
@@ -3293,7 +3293,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def list_broadcast_clicked_links(broadcast_id, opts = {})
@@ -3301,7 +3301,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_broadcast_clicked_links_with_http_info(broadcast_id, opts = {})
@@ -3350,18 +3350,18 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :type 
+    # @option opts [String] :type
     # @return [nil]
     def list_broadcast_recipients(broadcast_id, opts = {})
       list_broadcast_recipients_with_http_info(broadcast_id, opts)
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :type 
+    # @option opts [String] :type
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_broadcast_recipients_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
@@ -3512,7 +3512,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def list_contact_segments(contact_id, opts = {})
@@ -3520,7 +3520,7 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
+    # @param contact_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_contact_segments_with_http_info(contact_id, opts = {})
@@ -3673,7 +3673,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [AttachmentList]
     def list_email_attachments(email_id, opts = {})
@@ -3681,7 +3681,7 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(AttachmentList, Integer, Hash)>] AttachmentList data, response status code and response headers
     def list_email_attachments_with_http_info(email_id, opts = {})
@@ -3961,7 +3961,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [AttachmentList]
     def list_received_email_attachments(received_email_id, opts = {})
@@ -3969,7 +3969,7 @@ module Boundry
       data
     end
 
-    # @param received_email_id [String] 
+    # @param received_email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(AttachmentList, Integer, Hash)>] AttachmentList data, response status code and response headers
     def list_received_email_attachments_with_http_info(received_email_id, opts = {})
@@ -4130,7 +4130,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def list_segment_contacts(segment_id, opts = {})
@@ -4138,7 +4138,7 @@ module Boundry
       nil
     end
 
-    # @param segment_id [String] 
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_segment_contacts_with_http_info(segment_id, opts = {})
@@ -4393,8 +4393,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
-    # @param event_id [String] 
+    # @param webhook_id [String]
+    # @param event_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def list_webhook_attempts(webhook_id, event_id, opts = {})
@@ -4402,8 +4402,8 @@ module Boundry
       nil
     end
 
-    # @param webhook_id [String] 
-    # @param event_id [String] 
+    # @param webhook_id [String]
+    # @param event_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_webhook_attempts_with_http_info(webhook_id, event_id, opts = {})
@@ -4456,7 +4456,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def list_webhook_events(webhook_id, opts = {})
@@ -4464,7 +4464,7 @@ module Boundry
       nil
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def list_webhook_events_with_http_info(webhook_id, opts = {})
@@ -4564,7 +4564,87 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_id [String] 
+    # Process an RFC 8058 one-click unsubscribe
+    # Public mailbox-provider callback generated by `unsubscribe: true`. The opaque token identifies exactly one project, message, and recipient. Successful requests are idempotent, add the recipient to the project suppression list, update a matching contact, record `email.unsubscribed`, and publish matching webhooks.
+    # @param token [String]
+    # @param list_unsubscribe [String]
+    # @param [Hash] opts the optional parameters
+    # @return [nil]
+    def managed_one_click_unsubscribe(token, list_unsubscribe, opts = {})
+      managed_one_click_unsubscribe_with_http_info(token, list_unsubscribe, opts)
+      nil
+    end
+
+    # Process an RFC 8058 one-click unsubscribe
+    # Public mailbox-provider callback generated by &#x60;unsubscribe: true&#x60;. The opaque token identifies exactly one project, message, and recipient. Successful requests are idempotent, add the recipient to the project suppression list, update a matching contact, record &#x60;email.unsubscribed&#x60;, and publish matching webhooks.
+    # @param token [String]
+    # @param list_unsubscribe [String]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def managed_one_click_unsubscribe_with_http_info(token, list_unsubscribe, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.managed_one_click_unsubscribe ...'
+      end
+      # verify the required parameter 'token' is set
+      if @api_client.config.client_side_validation && token.nil?
+        fail ArgumentError, "Missing the required parameter 'token' when calling DefaultApi.managed_one_click_unsubscribe"
+      end
+      # verify the required parameter 'list_unsubscribe' is set
+      if @api_client.config.client_side_validation && list_unsubscribe.nil?
+        fail ArgumentError, "Missing the required parameter 'list_unsubscribe' when calling DefaultApi.managed_one_click_unsubscribe"
+      end
+      # verify enum value
+      allowable_values = ["One-Click"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(list_unsubscribe)
+        fail ArgumentError, "invalid value for \"list_unsubscribe\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/unsubscribe/{token}'.sub('{token}', CGI.escape(token.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/x-www-form-urlencoded'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+      form_params['List-Unsubscribe'] = list_unsubscribe
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.managed_one_click_unsubscribe",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#managed_one_click_unsubscribe\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def publish_template(template_id, opts = {})
@@ -4572,7 +4652,7 @@ module Boundry
       nil
     end
 
-    # @param template_id [String] 
+    # @param template_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def publish_template_with_http_info(template_id, opts = {})
@@ -4621,7 +4701,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param o_auth_client_registration [OAuthClientRegistration] 
+    # @param o_auth_client_registration [OAuthClientRegistration]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def register_o_auth_client(o_auth_client_registration, opts = {})
@@ -4629,7 +4709,7 @@ module Boundry
       nil
     end
 
-    # @param o_auth_client_registration [OAuthClientRegistration] 
+    # @param o_auth_client_registration [OAuthClientRegistration]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def register_o_auth_client_with_http_info(o_auth_client_registration, opts = {})
@@ -4683,8 +4763,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
-    # @param segment_id [String] 
+    # @param contact_id [String]
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Deleted]
     def remove_contact_from_segment(contact_id, segment_id, opts = {})
@@ -4692,8 +4772,8 @@ module Boundry
       data
     end
 
-    # @param contact_id [String] 
-    # @param segment_id [String] 
+    # @param contact_id [String]
+    # @param segment_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Deleted, Integer, Hash)>] Deleted data, response status code and response headers
     def remove_contact_from_segment_with_http_info(contact_id, segment_id, opts = {})
@@ -4750,7 +4830,7 @@ module Boundry
 
     # Create or update a regional demand request
     # Records product demand for one unavailable market. This is idempotent per project and market and does not reserve capacity or promise a launch.
-    # @param region_request_input [RegionRequestInput] 
+    # @param region_request_input [RegionRequestInput]
     # @param [Hash] opts the optional parameters
     # @return [RegionRequestResponse]
     def request_region(region_request_input, opts = {})
@@ -4760,7 +4840,7 @@ module Boundry
 
     # Create or update a regional demand request
     # Records product demand for one unavailable market. This is idempotent per project and market and does not reserve capacity or promise a launch.
-    # @param region_request_input [RegionRequestInput] 
+    # @param region_request_input [RegionRequestInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(RegionRequestResponse, Integer, Hash)>] RegionRequestResponse data, response status code and response headers
     def request_region_with_http_info(region_request_input, opts = {})
@@ -4816,7 +4896,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Email]
     def retry_email(email_id, opts = {})
@@ -4824,7 +4904,7 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
+    # @param email_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Email, Integer, Hash)>] Email data, response status code and response headers
     def retry_email_with_http_info(email_id, opts = {})
@@ -4875,7 +4955,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param grant_id [String] 
+    # @param grant_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def revoke_o_auth_grant(grant_id, opts = {})
@@ -4883,7 +4963,7 @@ module Boundry
       nil
     end
 
-    # @param grant_id [String] 
+    # @param grant_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def revoke_o_auth_grant_with_http_info(grant_id, opts = {})
@@ -4983,7 +5063,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param send_batch_emails_request [SendBatchEmailsRequest] 
+    # @param send_batch_emails_request [SendBatchEmailsRequest]
     # @param [Hash] opts the optional parameters
     # @return [SendBatchEmails200Response]
     def send_batch_emails(send_batch_emails_request, opts = {})
@@ -4991,7 +5071,7 @@ module Boundry
       data
     end
 
-    # @param send_batch_emails_request [SendBatchEmailsRequest] 
+    # @param send_batch_emails_request [SendBatchEmailsRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(SendBatchEmails200Response, Integer, Hash)>] SendBatchEmails200Response data, response status code and response headers
     def send_batch_emails_with_http_info(send_batch_emails_request, opts = {})
@@ -5047,7 +5127,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def send_broadcast(broadcast_id, opts = {})
@@ -5055,7 +5135,7 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
+    # @param broadcast_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def send_broadcast_with_http_info(broadcast_id, opts = {})
@@ -5104,18 +5184,18 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param send_email_request [SendEmailRequest] 
+    # @param send_email_request [SendEmailRequest]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key
     # @return [Id]
     def send_email(send_email_request, opts = {})
       data, _status_code, _headers = send_email_with_http_info(send_email_request, opts)
       data
     end
 
-    # @param send_email_request [SendEmailRequest] 
+    # @param send_email_request [SendEmailRequest]
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key 
+    # @option opts [String] :idempotency_key
     # @return [Array<(Id, Integer, Hash)>] Id data, response status code and response headers
     def send_email_with_http_info(send_email_request, opts = {})
       if @api_client.config.debugging
@@ -5179,8 +5259,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param broadcast_id [String] 
-    # @param broadcast_input [BroadcastInput] 
+    # @param broadcast_id [String]
+    # @param broadcast_input [BroadcastInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_broadcast(broadcast_id, broadcast_input, opts = {})
@@ -5188,8 +5268,8 @@ module Boundry
       nil
     end
 
-    # @param broadcast_id [String] 
-    # @param broadcast_input [BroadcastInput] 
+    # @param broadcast_id [String]
+    # @param broadcast_input [BroadcastInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_broadcast_with_http_info(broadcast_id, broadcast_input, opts = {})
@@ -5247,8 +5327,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
-    # @param contact_input [ContactInput] 
+    # @param contact_id [String]
+    # @param contact_input [ContactInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_contact(contact_id, contact_input, opts = {})
@@ -5256,8 +5336,8 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
-    # @param contact_input [ContactInput] 
+    # @param contact_id [String]
+    # @param contact_input [ContactInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_contact_with_http_info(contact_id, contact_input, opts = {})
@@ -5315,7 +5395,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_contact_property(contact_property_id, opts = {})
@@ -5323,7 +5403,7 @@ module Boundry
       nil
     end
 
-    # @param contact_property_id [String] 
+    # @param contact_property_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_contact_property_with_http_info(contact_property_id, opts = {})
@@ -5372,8 +5452,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param contact_id [String] 
-    # @param update_contact_topics_request [UpdateContactTopicsRequest] 
+    # @param contact_id [String]
+    # @param update_contact_topics_request [UpdateContactTopicsRequest]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_contact_topics(contact_id, update_contact_topics_request, opts = {})
@@ -5381,8 +5461,8 @@ module Boundry
       nil
     end
 
-    # @param contact_id [String] 
-    # @param update_contact_topics_request [UpdateContactTopicsRequest] 
+    # @param contact_id [String]
+    # @param update_contact_topics_request [UpdateContactTopicsRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_contact_topics_with_http_info(contact_id, update_contact_topics_request, opts = {})
@@ -5440,8 +5520,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param domain_id [String] 
-    # @param update_domain_request [UpdateDomainRequest] 
+    # @param domain_id [String]
+    # @param update_domain_request [UpdateDomainRequest]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_domain(domain_id, update_domain_request, opts = {})
@@ -5449,8 +5529,8 @@ module Boundry
       nil
     end
 
-    # @param domain_id [String] 
-    # @param update_domain_request [UpdateDomainRequest] 
+    # @param domain_id [String]
+    # @param update_domain_request [UpdateDomainRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_domain_with_http_info(domain_id, update_domain_request, opts = {})
@@ -5508,8 +5588,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param email_id [String] 
-    # @param update_scheduled_email_request [UpdateScheduledEmailRequest] 
+    # @param email_id [String]
+    # @param update_scheduled_email_request [UpdateScheduledEmailRequest]
     # @param [Hash] opts the optional parameters
     # @return [Id]
     def update_scheduled_email(email_id, update_scheduled_email_request, opts = {})
@@ -5517,8 +5597,8 @@ module Boundry
       data
     end
 
-    # @param email_id [String] 
-    # @param update_scheduled_email_request [UpdateScheduledEmailRequest] 
+    # @param email_id [String]
+    # @param update_scheduled_email_request [UpdateScheduledEmailRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(Id, Integer, Hash)>] Id data, response status code and response headers
     def update_scheduled_email_with_http_info(email_id, update_scheduled_email_request, opts = {})
@@ -5578,8 +5658,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param template_id [String] 
-    # @param template_input [TemplateInput] 
+    # @param template_id [String]
+    # @param template_input [TemplateInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_template(template_id, template_input, opts = {})
@@ -5587,8 +5667,8 @@ module Boundry
       nil
     end
 
-    # @param template_id [String] 
-    # @param template_input [TemplateInput] 
+    # @param template_id [String]
+    # @param template_input [TemplateInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_template_with_http_info(template_id, template_input, opts = {})
@@ -5646,8 +5726,8 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param topic_id [String] 
-    # @param topic_input [TopicInput] 
+    # @param topic_id [String]
+    # @param topic_input [TopicInput]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_topic(topic_id, topic_input, opts = {})
@@ -5655,8 +5735,8 @@ module Boundry
       nil
     end
 
-    # @param topic_id [String] 
-    # @param topic_input [TopicInput] 
+    # @param topic_id [String]
+    # @param topic_input [TopicInput]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_topic_with_http_info(topic_id, topic_input, opts = {})
@@ -5714,7 +5794,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def update_webhook(webhook_id, opts = {})
@@ -5722,7 +5802,7 @@ module Boundry
       nil
     end
 
-    # @param webhook_id [String] 
+    # @param webhook_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def update_webhook_with_http_info(webhook_id, opts = {})
@@ -5771,7 +5851,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def verify_domain(domain_id, opts = {})
@@ -5779,7 +5859,7 @@ module Boundry
       nil
     end
 
-    # @param domain_id [String] 
+    # @param domain_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def verify_domain_with_http_info(domain_id, opts = {})
@@ -5828,7 +5908,7 @@ module Boundry
       return data, status_code, headers
     end
 
-    # @param claim_id [String] 
+    # @param claim_id [String]
     # @param [Hash] opts the optional parameters
     # @return [nil]
     def verify_domain_claim(claim_id, opts = {})
@@ -5836,7 +5916,7 @@ module Boundry
       nil
     end
 
-    # @param claim_id [String] 
+    # @param claim_id [String]
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
     def verify_domain_claim_with_http_info(claim_id, opts = {})

@@ -31,6 +31,9 @@ module Boundry
 
     attr_accessor :text
 
+    # Add a Boundry-managed RFC 8058 one-click unsubscribe URL and both required List-Unsubscribe headers. Requires exactly one recipient across to, cc, and bcc.
+    attr_accessor :unsubscribe
+
     attr_accessor :headers
 
     attr_accessor :tags
@@ -52,6 +55,7 @@ module Boundry
         :'subject' => :'subject',
         :'html' => :'html',
         :'text' => :'text',
+        :'unsubscribe' => :'unsubscribe',
         :'headers' => :'headers',
         :'tags' => :'tags',
         :'scheduled_at' => :'scheduled_at',
@@ -81,6 +85,7 @@ module Boundry
         :'subject' => :'String',
         :'html' => :'String',
         :'text' => :'String',
+        :'unsubscribe' => :'Boolean',
         :'headers' => :'Hash<String, String>',
         :'tags' => :'Array<SendEmailRequestTagsInner>',
         :'scheduled_at' => :'Time',
@@ -153,6 +158,12 @@ module Boundry
 
       if attributes.key?(:'text')
         self.text = attributes[:'text']
+      end
+
+      if attributes.key?(:'unsubscribe')
+        self.unsubscribe = attributes[:'unsubscribe']
+      else
+        self.unsubscribe = false
       end
 
       if attributes.key?(:'headers')
@@ -264,6 +275,7 @@ module Boundry
           subject == o.subject &&
           html == o.html &&
           text == o.text &&
+          unsubscribe == o.unsubscribe &&
           headers == o.headers &&
           tags == o.tags &&
           scheduled_at == o.scheduled_at &&
@@ -280,7 +292,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [from, to, cc, bcc, reply_to, subject, html, text, headers, tags, scheduled_at, attachments, template].hash
+      [from, to, cc, bcc, reply_to, subject, html, text, unsubscribe, headers, tags, scheduled_at, attachments, template].hash
     end
 
     # Builds the object from hash

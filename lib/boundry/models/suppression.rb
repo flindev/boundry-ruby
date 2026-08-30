@@ -19,10 +19,10 @@ module Boundry
 
     attr_accessor :email
 
-    # How the address came to be suppressed. `bounce` and `complaint` are written automatically from AWS SES provider events; `manual` is a customer-created entry. Only permanent bounces suppress — a transient bounce (full mailbox, temporary server fault) never does, and neither does a `not-spam` complaint, which is a withdrawal of an earlier complaint.
+    # How the address came to be suppressed. `bounce` and `complaint` are written automatically from AWS SES provider events; `unsubscribe` is written by the managed RFC 8058 endpoint; `manual` is a customer-created entry. Only permanent bounces suppress — a transient bounce (full mailbox, temporary server fault) never does, and neither does a `not-spam` complaint, which is a withdrawal of an earlier complaint.
     attr_accessor :source
 
-    # For `bounce`, the SES bounceSubType (General, NoEmail, Suppressed, OnAccountSuppressionList). For `complaint`, the ARF complaintFeedbackType (abuse, fraud, virus, other). Null for `manual` entries and when the provider did not send one.
+    # For `bounce`, the SES bounceSubType (General, NoEmail, Suppressed, OnAccountSuppressionList). For `complaint`, the ARF complaintFeedbackType (abuse, fraud, virus, other). `one_click` for a managed unsubscribe. Null for `manual` entries and when the provider did not send one.
     attr_accessor :subtype
 
     # The SMTP diagnostic code for a bounce where SES supplied one, otherwise a short description. Customer-supplied text for `manual` entries.
@@ -184,7 +184,7 @@ module Boundry
       return false if @id.nil?
       return false if @email.nil?
       return false if @source.nil?
-      source_validator = EnumAttributeValidator.new('String', ["bounce", "complaint", "manual"])
+      source_validator = EnumAttributeValidator.new('String', ["bounce", "complaint", "unsubscribe", "manual"])
       return false unless source_validator.valid?(@source)
       return false if @created_at.nil?
       true
@@ -213,7 +213,7 @@ module Boundry
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] source Object to be assigned
     def source=(source)
-      validator = EnumAttributeValidator.new('String', ["bounce", "complaint", "manual"])
+      validator = EnumAttributeValidator.new('String', ["bounce", "complaint", "unsubscribe", "manual"])
       unless validator.valid?(source)
         fail ArgumentError, "invalid value for \"source\", must be one of #{validator.allowable_values}."
       end
