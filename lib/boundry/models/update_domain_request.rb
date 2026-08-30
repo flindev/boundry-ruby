@@ -19,6 +19,8 @@ module Boundry
 
     attr_accessor :click_tracking
 
+    attr_accessor :managed_unsubscribe_default
+
     attr_accessor :tracking_subdomain
 
     attr_accessor :tls
@@ -52,6 +54,7 @@ module Boundry
       {
         :'open_tracking' => :'open_tracking',
         :'click_tracking' => :'click_tracking',
+        :'managed_unsubscribe_default' => :'managed_unsubscribe_default',
         :'tracking_subdomain' => :'tracking_subdomain',
         :'tls' => :'tls',
         :'capabilities' => :'capabilities'
@@ -73,6 +76,7 @@ module Boundry
       {
         :'open_tracking' => :'Boolean',
         :'click_tracking' => :'Boolean',
+        :'managed_unsubscribe_default' => :'Boolean',
         :'tracking_subdomain' => :'String',
         :'tls' => :'String',
         :'capabilities' => :'Object'
@@ -107,6 +111,10 @@ module Boundry
 
       if attributes.key?(:'click_tracking')
         self.click_tracking = attributes[:'click_tracking']
+      end
+
+      if attributes.key?(:'managed_unsubscribe_default')
+        self.managed_unsubscribe_default = attributes[:'managed_unsubscribe_default']
       end
 
       if attributes.key?(:'tracking_subdomain')
@@ -156,6 +164,7 @@ module Boundry
       self.class == o.class &&
           open_tracking == o.open_tracking &&
           click_tracking == o.click_tracking &&
+          managed_unsubscribe_default == o.managed_unsubscribe_default &&
           tracking_subdomain == o.tracking_subdomain &&
           tls == o.tls &&
           capabilities == o.capabilities
@@ -170,7 +179,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [open_tracking, click_tracking, tracking_subdomain, tls, capabilities].hash
+      [open_tracking, click_tracking, managed_unsubscribe_default, tracking_subdomain, tls, capabilities].hash
     end
 
     # Builds the object from hash

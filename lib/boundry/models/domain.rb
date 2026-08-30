@@ -27,6 +27,9 @@ module Boundry
 
     attr_accessor :tls
 
+    # Whether omitted or null email unsubscribe values enable Boundry-managed RFC 8058 headers.
+    attr_accessor :managed_unsubscribe_default
+
     attr_accessor :capabilities
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -38,6 +41,7 @@ module Boundry
         :'region' => :'region',
         :'records' => :'records',
         :'tls' => :'tls',
+        :'managed_unsubscribe_default' => :'managed_unsubscribe_default',
         :'capabilities' => :'capabilities'
       }
     end
@@ -61,6 +65,7 @@ module Boundry
         :'region' => :'String',
         :'records' => :'Array<Object>',
         :'tls' => :'String',
+        :'managed_unsubscribe_default' => :'Boolean',
         :'capabilities' => :'Object'
       }
     end
@@ -121,6 +126,10 @@ module Boundry
 
       if attributes.key?(:'tls')
         self.tls = attributes[:'tls']
+      end
+
+      if attributes.key?(:'managed_unsubscribe_default')
+        self.managed_unsubscribe_default = attributes[:'managed_unsubscribe_default']
       end
 
       if attributes.key?(:'capabilities')
@@ -229,6 +238,7 @@ module Boundry
           region == o.region &&
           records == o.records &&
           tls == o.tls &&
+          managed_unsubscribe_default == o.managed_unsubscribe_default &&
           capabilities == o.capabilities
     end
 
@@ -241,7 +251,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, status, region, records, tls, capabilities].hash
+      [id, name, status, region, records, tls, managed_unsubscribe_default, capabilities].hash
     end
 
     # Builds the object from hash

@@ -31,7 +31,7 @@ module Boundry
 
     attr_accessor :text
 
-    # Add a Boundry-managed RFC 8058 one-click unsubscribe URL and both required List-Unsubscribe headers. Requires exactly one recipient across to, cc, and bcc.
+    # Override the sending domain's managed RFC 8058 one-click unsubscribe default. True adds the required List-Unsubscribe headers, false disables them, and null or omission inherits the domain default. Enabling it requires exactly one recipient.
     attr_accessor :unsubscribe
 
     attr_accessor :headers
@@ -97,6 +97,7 @@ module Boundry
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'unsubscribe',
       ])
     end
 
@@ -162,8 +163,6 @@ module Boundry
 
       if attributes.key?(:'unsubscribe')
         self.unsubscribe = attributes[:'unsubscribe']
-      else
-        self.unsubscribe = false
       end
 
       if attributes.key?(:'headers')
