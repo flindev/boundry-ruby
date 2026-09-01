@@ -130,7 +130,7 @@ module Boundry
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @name.nil?
       return false if @name.to_s.length > 50
-      permission_validator = EnumAttributeValidator.new('String', ["full_access", "sending_access"])
+      permission_validator = EnumAttributeValidator.new('String', ["full_access", "sending_access", "sms_access"])
       return false unless permission_validator.valid?(@permission)
       true
     end
@@ -152,7 +152,7 @@ module Boundry
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] permission Object to be assigned
     def permission=(permission)
-      validator = EnumAttributeValidator.new('String', ["full_access", "sending_access"])
+      validator = EnumAttributeValidator.new('String', ["full_access", "sending_access", "sms_access"])
       unless validator.valid?(permission)
         fail ArgumentError, "invalid value for \"permission\", must be one of #{validator.allowable_values}."
       end

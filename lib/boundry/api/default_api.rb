@@ -2109,6 +2109,67 @@ module Boundry
       return data, status_code, headers
     end
 
+    # Get a conversation and its chronological recordings
+    # @param conversation_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Conversation]
+    def get_conversation(conversation_id, opts = {})
+      data, _status_code, _headers = get_conversation_with_http_info(conversation_id, opts)
+      data
+    end
+
+    # Get a conversation and its chronological recordings
+    # @param conversation_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Conversation, Integer, Hash)>] Conversation data, response status code and response headers
+    def get_conversation_with_http_info(conversation_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.get_conversation ...'
+      end
+      # verify the required parameter 'conversation_id' is set
+      if @api_client.config.client_side_validation && conversation_id.nil?
+        fail ArgumentError, "Missing the required parameter 'conversation_id' when calling DefaultApi.get_conversation"
+      end
+      # resource path
+      local_var_path = '/conversations/{conversation_id}'.sub('{conversation_id}', CGI.escape(conversation_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Conversation'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.get_conversation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#get_conversation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param domain_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Domain]
@@ -2896,6 +2957,67 @@ module Boundry
       return data, status_code, headers
     end
 
+    # Get an SMS message
+    # @param message_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [SmsMessage]
+    def get_sms_message(message_id, opts = {})
+      data, _status_code, _headers = get_sms_message_with_http_info(message_id, opts)
+      data
+    end
+
+    # Get an SMS message
+    # @param message_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SmsMessage, Integer, Hash)>] SmsMessage data, response status code and response headers
+    def get_sms_message_with_http_info(message_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.get_sms_message ...'
+      end
+      # verify the required parameter 'message_id' is set
+      if @api_client.config.client_side_validation && message_id.nil?
+        fail ArgumentError, "Missing the required parameter 'message_id' when calling DefaultApi.get_sms_message"
+      end
+      # resource path
+      local_var_path = '/messages/{message_id}'.sub('{message_id}', CGI.escape(message_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SmsMessage'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.get_sms_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#get_sms_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param suppression_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Suppression]
@@ -3620,6 +3742,88 @@ module Boundry
       return data, status_code, headers
     end
 
+    # List conversations
+    # List project-local conversations ordered by most recent recording.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :channel 
+    # @option opts [String] :status 
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @return [ConversationList]
+    def list_conversations(opts = {})
+      data, _status_code, _headers = list_conversations_with_http_info(opts)
+      data
+    end
+
+    # List conversations
+    # List project-local conversations ordered by most recent recording.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :channel 
+    # @option opts [String] :status 
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @return [Array<(ConversationList, Integer, Hash)>] ConversationList data, response status code and response headers
+    def list_conversations_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.list_conversations ...'
+      end
+      allowable_values = ["sms", "email"]
+      if @api_client.config.client_side_validation && opts[:'channel'] && !allowable_values.include?(opts[:'channel'])
+        fail ArgumentError, "invalid value for \"channel\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["open", "resolved", "archived"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling DefaultApi.list_conversations, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling DefaultApi.list_conversations, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/conversations'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'channel'] = opts[:'channel'] if !opts[:'channel'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ConversationList'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.list_conversations",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#list_conversations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param [Hash] opts the optional parameters
     # @return [DomainList]
     def list_domains(opts = {})
@@ -4238,6 +4442,72 @@ module Boundry
       return data, status_code, headers
     end
 
+    # List SMS messages
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @return [SmsMessageList]
+    def list_sms_messages(opts = {})
+      data, _status_code, _headers = list_sms_messages_with_http_info(opts)
+      data
+    end
+
+    # List SMS messages
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of emails to return. You can request between 1 and 100 emails. (default to 20)
+    # @return [Array<(SmsMessageList, Integer, Hash)>] SmsMessageList data, response status code and response headers
+    def list_sms_messages_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.list_sms_messages ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling DefaultApi.list_sms_messages, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling DefaultApi.list_sms_messages, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/messages'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SmsMessageList'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.list_sms_messages",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#list_sms_messages\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param [Hash] opts the optional parameters
     # @return [SuppressionList]
     def list_suppressions(opts = {})
@@ -4828,6 +5098,89 @@ module Boundry
       return data, status_code, headers
     end
 
+    # Send an SMS reply in a conversation
+    # @param conversation_id [String] 
+    # @param reply_to_conversation_request [ReplyToConversationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key 
+    # @return [ReplyToConversation202Response]
+    def reply_to_conversation(conversation_id, reply_to_conversation_request, opts = {})
+      data, _status_code, _headers = reply_to_conversation_with_http_info(conversation_id, reply_to_conversation_request, opts)
+      data
+    end
+
+    # Send an SMS reply in a conversation
+    # @param conversation_id [String] 
+    # @param reply_to_conversation_request [ReplyToConversationRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key 
+    # @return [Array<(ReplyToConversation202Response, Integer, Hash)>] ReplyToConversation202Response data, response status code and response headers
+    def reply_to_conversation_with_http_info(conversation_id, reply_to_conversation_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.reply_to_conversation ...'
+      end
+      # verify the required parameter 'conversation_id' is set
+      if @api_client.config.client_side_validation && conversation_id.nil?
+        fail ArgumentError, "Missing the required parameter 'conversation_id' when calling DefaultApi.reply_to_conversation"
+      end
+      # verify the required parameter 'reply_to_conversation_request' is set
+      if @api_client.config.client_side_validation && reply_to_conversation_request.nil?
+        fail ArgumentError, "Missing the required parameter 'reply_to_conversation_request' when calling DefaultApi.reply_to_conversation"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 256
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DefaultApi.reply_to_conversation, the character length must be smaller than or equal to 256.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DefaultApi.reply_to_conversation, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/conversations/{conversation_id}/messages'.sub('{conversation_id}', CGI.escape(conversation_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(reply_to_conversation_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReplyToConversation202Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.reply_to_conversation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#reply_to_conversation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create or update a regional demand request
     # Records product demand for one unavailable market. This is idempotent per project and market and does not reserve capacity or promise a launch.
     # @param region_request_input [RegionRequestInput] 
@@ -4892,6 +5245,67 @@ module Boundry
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#request_region\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Mark a conversation resolved
+    # @param conversation_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Conversation]
+    def resolve_conversation(conversation_id, opts = {})
+      data, _status_code, _headers = resolve_conversation_with_http_info(conversation_id, opts)
+      data
+    end
+
+    # Mark a conversation resolved
+    # @param conversation_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Conversation, Integer, Hash)>] Conversation data, response status code and response headers
+    def resolve_conversation_with_http_info(conversation_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.resolve_conversation ...'
+      end
+      # verify the required parameter 'conversation_id' is set
+      if @api_client.config.client_side_validation && conversation_id.nil?
+        fail ArgumentError, "Missing the required parameter 'conversation_id' when calling DefaultApi.resolve_conversation"
+      end
+      # resource path
+      local_var_path = '/conversations/{conversation_id}/resolve'.sub('{conversation_id}', CGI.escape(conversation_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Conversation'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.resolve_conversation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#resolve_conversation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5255,6 +5669,85 @@ module Boundry
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#send_email\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Send an SMS message
+    # Accept an SMS for asynchronous delivery entirely within the selected regional project.
+    # @param send_sms_message_request [SendSmsMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key 
+    # @return [SmsMessage]
+    def send_sms_message(send_sms_message_request, opts = {})
+      data, _status_code, _headers = send_sms_message_with_http_info(send_sms_message_request, opts)
+      data
+    end
+
+    # Send an SMS message
+    # Accept an SMS for asynchronous delivery entirely within the selected regional project.
+    # @param send_sms_message_request [SendSmsMessageRequest] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key 
+    # @return [Array<(SmsMessage, Integer, Hash)>] SmsMessage data, response status code and response headers
+    def send_sms_message_with_http_info(send_sms_message_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.send_sms_message ...'
+      end
+      # verify the required parameter 'send_sms_message_request' is set
+      if @api_client.config.client_side_validation && send_sms_message_request.nil?
+        fail ArgumentError, "Missing the required parameter 'send_sms_message_request' when calling DefaultApi.send_sms_message"
+      end
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length > 256
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DefaultApi.send_sms_message, the character length must be smaller than or equal to 256.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'idempotency_key'].nil? && opts[:'idempotency_key'].to_s.length < 1
+        fail ArgumentError, 'invalid value for "opts[:"idempotency_key"]" when calling DefaultApi.send_sms_message, the character length must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/messages'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(send_sms_message_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SmsMessage'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['projectBearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.send_sms_message",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#send_sms_message\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
