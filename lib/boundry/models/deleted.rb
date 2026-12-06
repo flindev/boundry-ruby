@@ -17,29 +17,8 @@ module Boundry
   class Deleted < ApiModelBase
     attr_accessor :id
 
+    # Always true.
     attr_accessor :deleted
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -124,8 +103,6 @@ module Boundry
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @deleted.nil?
-      deleted_validator = EnumAttributeValidator.new('Boolean', ["true"])
-      return false unless deleted_validator.valid?(@deleted)
       true
     end
 
@@ -139,13 +116,13 @@ module Boundry
       @id = id
     end
 
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] deleted Object to be assigned
+    # Custom attribute writer method with validation
+    # @param [Object] deleted Value to be assigned
     def deleted=(deleted)
-      validator = EnumAttributeValidator.new('Boolean', ["true"])
-      unless validator.valid?(deleted)
-        fail ArgumentError, "invalid value for \"deleted\", must be one of #{validator.allowable_values}."
+      if deleted.nil?
+        fail ArgumentError, 'deleted cannot be nil'
       end
+
       @deleted = deleted
     end
 

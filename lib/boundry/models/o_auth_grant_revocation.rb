@@ -17,29 +17,8 @@ module Boundry
   class OAuthGrantRevocation < ApiModelBase
     attr_accessor :id
 
+    # Always true.
     attr_accessor :revoked
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -124,8 +103,6 @@ module Boundry
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @revoked.nil?
-      revoked_validator = EnumAttributeValidator.new('Boolean', ["true"])
-      return false unless revoked_validator.valid?(@revoked)
       true
     end
 
@@ -139,13 +116,13 @@ module Boundry
       @id = id
     end
 
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] revoked Object to be assigned
+    # Custom attribute writer method with validation
+    # @param [Object] revoked Value to be assigned
     def revoked=(revoked)
-      validator = EnumAttributeValidator.new('Boolean', ["true"])
-      unless validator.valid?(revoked)
-        fail ArgumentError, "invalid value for \"revoked\", must be one of #{validator.allowable_values}."
+      if revoked.nil?
+        fail ArgumentError, 'revoked cannot be nil'
       end
+
       @revoked = revoked
     end
 
