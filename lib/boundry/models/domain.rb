@@ -19,18 +19,55 @@ module Boundry
 
     attr_accessor :name
 
+    # DNS verification state, for example `not_started` or `verified`.
     attr_accessor :status
+
+    # Whether sending is active, for example `pending_activation`.
+    attr_accessor :sending_status
+
+    # While sending is not activated, mail can only go to this address.
+    attr_accessor :sandbox_recipient
 
     attr_accessor :region
 
-    attr_accessor :records
+    attr_accessor :created_at
 
-    attr_accessor :tls
+    attr_accessor :open_tracking
+
+    attr_accessor :click_tracking
 
     # Whether omitted or null email unsubscribe values enable Boundry-managed RFC 8058 headers.
     attr_accessor :managed_unsubscribe_default
 
+    attr_accessor :tracking_subdomain
+
+    attr_accessor :tls
+
     attr_accessor :capabilities
+
+    attr_accessor :records
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -38,11 +75,17 @@ module Boundry
         :'id' => :'id',
         :'name' => :'name',
         :'status' => :'status',
+        :'sending_status' => :'sending_status',
+        :'sandbox_recipient' => :'sandbox_recipient',
         :'region' => :'region',
-        :'records' => :'records',
-        :'tls' => :'tls',
+        :'created_at' => :'created_at',
+        :'open_tracking' => :'open_tracking',
+        :'click_tracking' => :'click_tracking',
         :'managed_unsubscribe_default' => :'managed_unsubscribe_default',
-        :'capabilities' => :'capabilities'
+        :'tracking_subdomain' => :'tracking_subdomain',
+        :'tls' => :'tls',
+        :'capabilities' => :'capabilities',
+        :'records' => :'records'
       }
     end
 
@@ -62,17 +105,25 @@ module Boundry
         :'id' => :'String',
         :'name' => :'String',
         :'status' => :'String',
+        :'sending_status' => :'String',
+        :'sandbox_recipient' => :'String',
         :'region' => :'String',
-        :'records' => :'Array<Object>',
-        :'tls' => :'String',
+        :'created_at' => :'Time',
+        :'open_tracking' => :'Boolean',
+        :'click_tracking' => :'Boolean',
         :'managed_unsubscribe_default' => :'Boolean',
-        :'capabilities' => :'Object'
+        :'tracking_subdomain' => :'String',
+        :'tls' => :'String',
+        :'capabilities' => :'DomainCapabilities',
+        :'records' => :'Array<DomainRecord>'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'sandbox_recipient',
+        :'tracking_subdomain',
       ])
     end
 
@@ -110,10 +161,64 @@ module Boundry
         self.status = nil
       end
 
+      if attributes.key?(:'sending_status')
+        self.sending_status = attributes[:'sending_status']
+      else
+        self.sending_status = nil
+      end
+
+      if attributes.key?(:'sandbox_recipient')
+        self.sandbox_recipient = attributes[:'sandbox_recipient']
+      else
+        self.sandbox_recipient = nil
+      end
+
       if attributes.key?(:'region')
         self.region = attributes[:'region']
       else
         self.region = nil
+      end
+
+      if attributes.key?(:'created_at')
+        self.created_at = attributes[:'created_at']
+      else
+        self.created_at = nil
+      end
+
+      if attributes.key?(:'open_tracking')
+        self.open_tracking = attributes[:'open_tracking']
+      else
+        self.open_tracking = nil
+      end
+
+      if attributes.key?(:'click_tracking')
+        self.click_tracking = attributes[:'click_tracking']
+      else
+        self.click_tracking = nil
+      end
+
+      if attributes.key?(:'managed_unsubscribe_default')
+        self.managed_unsubscribe_default = attributes[:'managed_unsubscribe_default']
+      else
+        self.managed_unsubscribe_default = nil
+      end
+
+      if attributes.key?(:'tracking_subdomain')
+        self.tracking_subdomain = attributes[:'tracking_subdomain']
+      else
+        self.tracking_subdomain = nil
+      end
+
+      if attributes.key?(:'tls')
+        self.tls = attributes[:'tls']
+      else
+        self.tls = nil
+      end
+
+      if attributes.key?(:'capabilities')
+        self.capabilities = attributes[:'capabilities']
+      else
+        self.capabilities = nil
       end
 
       if attributes.key?(:'records')
@@ -122,18 +227,6 @@ module Boundry
         end
       else
         self.records = nil
-      end
-
-      if attributes.key?(:'tls')
-        self.tls = attributes[:'tls']
-      end
-
-      if attributes.key?(:'managed_unsubscribe_default')
-        self.managed_unsubscribe_default = attributes[:'managed_unsubscribe_default']
-      end
-
-      if attributes.key?(:'capabilities')
-        self.capabilities = attributes[:'capabilities']
       end
     end
 
@@ -154,8 +247,36 @@ module Boundry
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @sending_status.nil?
+        invalid_properties.push('invalid value for "sending_status", sending_status cannot be nil.')
+      end
+
       if @region.nil?
         invalid_properties.push('invalid value for "region", region cannot be nil.')
+      end
+
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      end
+
+      if @open_tracking.nil?
+        invalid_properties.push('invalid value for "open_tracking", open_tracking cannot be nil.')
+      end
+
+      if @click_tracking.nil?
+        invalid_properties.push('invalid value for "click_tracking", click_tracking cannot be nil.')
+      end
+
+      if @managed_unsubscribe_default.nil?
+        invalid_properties.push('invalid value for "managed_unsubscribe_default", managed_unsubscribe_default cannot be nil.')
+      end
+
+      if @tls.nil?
+        invalid_properties.push('invalid value for "tls", tls cannot be nil.')
+      end
+
+      if @capabilities.nil?
+        invalid_properties.push('invalid value for "capabilities", capabilities cannot be nil.')
       end
 
       if @records.nil?
@@ -172,7 +293,16 @@ module Boundry
       return false if @id.nil?
       return false if @name.nil?
       return false if @status.nil?
+      return false if @sending_status.nil?
       return false if @region.nil?
+      return false if @created_at.nil?
+      return false if @open_tracking.nil?
+      return false if @click_tracking.nil?
+      return false if @managed_unsubscribe_default.nil?
+      return false if @tls.nil?
+      tls_validator = EnumAttributeValidator.new('String', ["opportunistic", "enforced"])
+      return false unless tls_validator.valid?(@tls)
+      return false if @capabilities.nil?
       return false if @records.nil?
       true
     end
@@ -208,6 +338,16 @@ module Boundry
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] sending_status Value to be assigned
+    def sending_status=(sending_status)
+      if sending_status.nil?
+        fail ArgumentError, 'sending_status cannot be nil'
+      end
+
+      @sending_status = sending_status
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] region Value to be assigned
     def region=(region)
       if region.nil?
@@ -215,6 +355,66 @@ module Boundry
       end
 
       @region = region
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] created_at Value to be assigned
+    def created_at=(created_at)
+      if created_at.nil?
+        fail ArgumentError, 'created_at cannot be nil'
+      end
+
+      @created_at = created_at
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] open_tracking Value to be assigned
+    def open_tracking=(open_tracking)
+      if open_tracking.nil?
+        fail ArgumentError, 'open_tracking cannot be nil'
+      end
+
+      @open_tracking = open_tracking
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] click_tracking Value to be assigned
+    def click_tracking=(click_tracking)
+      if click_tracking.nil?
+        fail ArgumentError, 'click_tracking cannot be nil'
+      end
+
+      @click_tracking = click_tracking
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] managed_unsubscribe_default Value to be assigned
+    def managed_unsubscribe_default=(managed_unsubscribe_default)
+      if managed_unsubscribe_default.nil?
+        fail ArgumentError, 'managed_unsubscribe_default cannot be nil'
+      end
+
+      @managed_unsubscribe_default = managed_unsubscribe_default
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] tls Object to be assigned
+    def tls=(tls)
+      validator = EnumAttributeValidator.new('String', ["opportunistic", "enforced"])
+      unless validator.valid?(tls)
+        fail ArgumentError, "invalid value for \"tls\", must be one of #{validator.allowable_values}."
+      end
+      @tls = tls
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] capabilities Value to be assigned
+    def capabilities=(capabilities)
+      if capabilities.nil?
+        fail ArgumentError, 'capabilities cannot be nil'
+      end
+
+      @capabilities = capabilities
     end
 
     # Custom attribute writer method with validation
@@ -235,11 +435,17 @@ module Boundry
           id == o.id &&
           name == o.name &&
           status == o.status &&
+          sending_status == o.sending_status &&
+          sandbox_recipient == o.sandbox_recipient &&
           region == o.region &&
-          records == o.records &&
-          tls == o.tls &&
+          created_at == o.created_at &&
+          open_tracking == o.open_tracking &&
+          click_tracking == o.click_tracking &&
           managed_unsubscribe_default == o.managed_unsubscribe_default &&
-          capabilities == o.capabilities
+          tracking_subdomain == o.tracking_subdomain &&
+          tls == o.tls &&
+          capabilities == o.capabilities &&
+          records == o.records
     end
 
     # @see the `==` method
@@ -251,7 +457,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, status, region, records, tls, managed_unsubscribe_default, capabilities].hash
+      [id, name, status, sending_status, sandbox_recipient, region, created_at, open_tracking, click_tracking, managed_unsubscribe_default, tracking_subdomain, tls, capabilities, records].hash
     end
 
     # Builds the object from hash

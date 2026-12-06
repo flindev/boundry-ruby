@@ -22,16 +22,16 @@ module Boundry
     # @param contact_id [String] 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [SegmentMembership]
     def add_contact_to_segment(contact_id, segment_id, opts = {})
-      add_contact_to_segment_with_http_info(contact_id, segment_id, opts)
-      nil
+      data, _status_code, _headers = add_contact_to_segment_with_http_info(contact_id, segment_id, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(SegmentMembership, Integer, Hash)>] SegmentMembership data, response status code and response headers
     def add_contact_to_segment_with_http_info(contact_id, segment_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.add_contact_to_segment ...'
@@ -52,6 +52,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -60,7 +62,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SegmentMembership'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -88,10 +90,10 @@ module Boundry
     # @param [Hash] opts the optional parameters
     # @option opts [String] :scope 
     # @option opts [String] :state 
-    # @return [nil]
+    # @return [OAuthAuthorization]
     def authorize_o_auth(client_id, redirect_uri, code_challenge, opts = {})
-      authorize_o_auth_with_http_info(client_id, redirect_uri, code_challenge, opts)
-      nil
+      data, _status_code, _headers = authorize_o_auth_with_http_info(client_id, redirect_uri, code_challenge, opts)
+      data
     end
 
     # @param client_id [String] 
@@ -100,7 +102,7 @@ module Boundry
     # @param [Hash] opts the optional parameters
     # @option opts [String] :scope 
     # @option opts [String] :state 
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthAuthorization, Integer, Hash)>] OAuthAuthorization data, response status code and response headers
     def authorize_o_auth_with_http_info(client_id, redirect_uri, code_challenge, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.authorize_o_auth ...'
@@ -130,6 +132,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -138,7 +142,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthAuthorization'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -161,14 +165,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [OAuthAuthorization]
     def authorize_o_auth_post(opts = {})
-      authorize_o_auth_post_with_http_info(opts)
-      nil
+      data, _status_code, _headers = authorize_o_auth_post_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthAuthorization, Integer, Hash)>] OAuthAuthorization data, response status code and response headers
     def authorize_o_auth_post_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.authorize_o_auth_post ...'
@@ -181,6 +185,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -189,7 +195,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthAuthorization'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -213,15 +219,15 @@ module Boundry
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [BroadcastCancellation]
     def cancel_broadcast(broadcast_id, opts = {})
-      cancel_broadcast_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = cancel_broadcast_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastCancellation, Integer, Hash)>] BroadcastCancellation data, response status code and response headers
     def cancel_broadcast_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.cancel_broadcast ...'
@@ -238,6 +244,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -246,7 +254,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastCancellation'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -329,15 +337,15 @@ module Boundry
 
     # @param create_api_key_request [CreateApiKeyRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ApiKeyCreated]
     def create_api_key(create_api_key_request, opts = {})
-      create_api_key_with_http_info(create_api_key_request, opts)
-      nil
+      data, _status_code, _headers = create_api_key_with_http_info(create_api_key_request, opts)
+      data
     end
 
     # @param create_api_key_request [CreateApiKeyRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ApiKeyCreated, Integer, Hash)>] ApiKeyCreated data, response status code and response headers
     def create_api_key_with_http_info(create_api_key_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_api_key ...'
@@ -354,6 +362,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -367,7 +377,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(create_api_key_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ApiKeyCreated'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -389,18 +399,24 @@ module Boundry
       return data, status_code, headers
     end
 
+    # @param suppression_batch_input [SuppressionBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
-    def create_batch_suppressions(opts = {})
-      create_batch_suppressions_with_http_info(opts)
-      nil
+    # @return [SuppressionBatchResult]
+    def create_batch_suppressions(suppression_batch_input, opts = {})
+      data, _status_code, _headers = create_batch_suppressions_with_http_info(suppression_batch_input, opts)
+      data
     end
 
+    # @param suppression_batch_input [SuppressionBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def create_batch_suppressions_with_http_info(opts = {})
+    # @return [Array<(SuppressionBatchResult, Integer, Hash)>] SuppressionBatchResult data, response status code and response headers
+    def create_batch_suppressions_with_http_info(suppression_batch_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_batch_suppressions ...'
+      end
+      # verify the required parameter 'suppression_batch_input' is set
+      if @api_client.config.client_side_validation && suppression_batch_input.nil?
+        fail ArgumentError, "Missing the required parameter 'suppression_batch_input' when calling DefaultApi.create_batch_suppressions"
       end
       # resource path
       local_var_path = '/suppressions/batch'
@@ -410,15 +426,22 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(suppression_batch_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SuppressionBatchResult'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -442,15 +465,15 @@ module Boundry
 
     # @param broadcast_input [BroadcastInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Broadcast]
     def create_broadcast(broadcast_input, opts = {})
-      create_broadcast_with_http_info(broadcast_input, opts)
-      nil
+      data, _status_code, _headers = create_broadcast_with_http_info(broadcast_input, opts)
+      data
     end
 
     # @param broadcast_input [BroadcastInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Broadcast, Integer, Hash)>] Broadcast data, response status code and response headers
     def create_broadcast_with_http_info(broadcast_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_broadcast ...'
@@ -467,6 +490,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -480,7 +505,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(broadcast_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Broadcast'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -504,15 +529,15 @@ module Boundry
 
     # @param contact_input [ContactInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Contact]
     def create_contact(contact_input, opts = {})
-      create_contact_with_http_info(contact_input, opts)
-      nil
+      data, _status_code, _headers = create_contact_with_http_info(contact_input, opts)
+      data
     end
 
     # @param contact_input [ContactInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Contact, Integer, Hash)>] Contact data, response status code and response headers
     def create_contact_with_http_info(contact_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_contact ...'
@@ -529,6 +554,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -542,7 +569,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(contact_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Contact'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -566,15 +593,15 @@ module Boundry
 
     # @param contact_property_input [ContactPropertyInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactProperty]
     def create_contact_property(contact_property_input, opts = {})
-      create_contact_property_with_http_info(contact_property_input, opts)
-      nil
+      data, _status_code, _headers = create_contact_property_with_http_info(contact_property_input, opts)
+      data
     end
 
     # @param contact_property_input [ContactPropertyInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactProperty, Integer, Hash)>] ContactProperty data, response status code and response headers
     def create_contact_property_with_http_info(contact_property_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_contact_property ...'
@@ -591,6 +618,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -604,7 +633,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(contact_property_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactProperty'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -692,15 +721,15 @@ module Boundry
 
     # @param create_domain_claim_request [CreateDomainClaimRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [DomainClaim]
     def create_domain_claim(create_domain_claim_request, opts = {})
-      create_domain_claim_with_http_info(create_domain_claim_request, opts)
-      nil
+      data, _status_code, _headers = create_domain_claim_with_http_info(create_domain_claim_request, opts)
+      data
     end
 
     # @param create_domain_claim_request [CreateDomainClaimRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(DomainClaim, Integer, Hash)>] DomainClaim data, response status code and response headers
     def create_domain_claim_with_http_info(create_domain_claim_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_domain_claim ...'
@@ -717,6 +746,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -730,7 +761,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(create_domain_claim_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'DomainClaim'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -754,15 +785,15 @@ module Boundry
 
     # @param segment_input [SegmentInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Segment]
     def create_segment(segment_input, opts = {})
-      create_segment_with_http_info(segment_input, opts)
-      nil
+      data, _status_code, _headers = create_segment_with_http_info(segment_input, opts)
+      data
     end
 
     # @param segment_input [SegmentInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Segment, Integer, Hash)>] Segment data, response status code and response headers
     def create_segment_with_http_info(segment_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_segment ...'
@@ -779,6 +810,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -792,7 +825,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(segment_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Segment'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -880,15 +913,15 @@ module Boundry
 
     # @param template_input [TemplateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Template]
     def create_template(template_input, opts = {})
-      create_template_with_http_info(template_input, opts)
-      nil
+      data, _status_code, _headers = create_template_with_http_info(template_input, opts)
+      data
     end
 
     # @param template_input [TemplateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Template, Integer, Hash)>] Template data, response status code and response headers
     def create_template_with_http_info(template_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_template ...'
@@ -905,6 +938,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -918,7 +953,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(template_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Template'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -942,15 +977,15 @@ module Boundry
 
     # @param topic_input [TopicInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Topic]
     def create_topic(topic_input, opts = {})
-      create_topic_with_http_info(topic_input, opts)
-      nil
+      data, _status_code, _headers = create_topic_with_http_info(topic_input, opts)
+      data
     end
 
     # @param topic_input [TopicInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Topic, Integer, Hash)>] Topic data, response status code and response headers
     def create_topic_with_http_info(topic_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_topic ...'
@@ -967,6 +1002,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -980,7 +1017,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(topic_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Topic'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1004,15 +1041,15 @@ module Boundry
 
     # @param webhook_input [WebhookInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [WebhookCreated]
     def create_webhook(webhook_input, opts = {})
-      create_webhook_with_http_info(webhook_input, opts)
-      nil
+      data, _status_code, _headers = create_webhook_with_http_info(webhook_input, opts)
+      data
     end
 
     # @param webhook_input [WebhookInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(WebhookCreated, Integer, Hash)>] WebhookCreated data, response status code and response headers
     def create_webhook_with_http_info(webhook_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.create_webhook ...'
@@ -1029,6 +1066,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -1042,7 +1081,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(webhook_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'WebhookCreated'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1123,18 +1162,24 @@ module Boundry
       return data, status_code, headers
     end
 
+    # @param suppression_batch_input [SuppressionBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
-    def delete_batch_suppressions(opts = {})
-      delete_batch_suppressions_with_http_info(opts)
-      nil
+    # @return [SuppressionBatchResult]
+    def delete_batch_suppressions(suppression_batch_input, opts = {})
+      data, _status_code, _headers = delete_batch_suppressions_with_http_info(suppression_batch_input, opts)
+      data
     end
 
+    # @param suppression_batch_input [SuppressionBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def delete_batch_suppressions_with_http_info(opts = {})
+    # @return [Array<(SuppressionBatchResult, Integer, Hash)>] SuppressionBatchResult data, response status code and response headers
+    def delete_batch_suppressions_with_http_info(suppression_batch_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.delete_batch_suppressions ...'
+      end
+      # verify the required parameter 'suppression_batch_input' is set
+      if @api_client.config.client_side_validation && suppression_batch_input.nil?
+        fail ArgumentError, "Missing the required parameter 'suppression_batch_input' when calling DefaultApi.delete_batch_suppressions"
       end
       # resource path
       local_var_path = '/suppressions/batch'
@@ -1144,15 +1189,22 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(suppression_batch_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SuppressionBatchResult'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1707,15 +1759,15 @@ module Boundry
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Template]
     def duplicate_template(template_id, opts = {})
-      duplicate_template_with_http_info(template_id, opts)
-      nil
+      data, _status_code, _headers = duplicate_template_with_http_info(template_id, opts)
+      data
     end
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Template, Integer, Hash)>] Template data, response status code and response headers
     def duplicate_template_with_http_info(template_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.duplicate_template ...'
@@ -1732,6 +1784,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -1740,7 +1794,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Template'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1764,15 +1818,15 @@ module Boundry
 
     # @param o_auth_token_request [OAuthTokenRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [OAuthTokenResponse]
     def exchange_o_auth_token(o_auth_token_request, opts = {})
-      exchange_o_auth_token_with_http_info(o_auth_token_request, opts)
-      nil
+      data, _status_code, _headers = exchange_o_auth_token_with_http_info(o_auth_token_request, opts)
+      data
     end
 
     # @param o_auth_token_request [OAuthTokenRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthTokenResponse, Integer, Hash)>] OAuthTokenResponse data, response status code and response headers
     def exchange_o_auth_token_with_http_info(o_auth_token_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.exchange_o_auth_token ...'
@@ -1789,6 +1843,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -1802,7 +1858,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_token_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthTokenResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || []
@@ -1826,15 +1882,15 @@ module Boundry
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Broadcast]
     def get_broadcast(broadcast_id, opts = {})
-      get_broadcast_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = get_broadcast_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Broadcast, Integer, Hash)>] Broadcast data, response status code and response headers
     def get_broadcast_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_broadcast ...'
@@ -1851,6 +1907,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -1859,7 +1917,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Broadcast'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1883,15 +1941,15 @@ module Boundry
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [BroadcastMetrics]
     def get_broadcast_metrics(broadcast_id, opts = {})
-      get_broadcast_metrics_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = get_broadcast_metrics_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastMetrics, Integer, Hash)>] BroadcastMetrics data, response status code and response headers
     def get_broadcast_metrics_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_broadcast_metrics ...'
@@ -1908,6 +1966,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -1916,7 +1976,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastMetrics'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1940,15 +2000,15 @@ module Boundry
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Contact]
     def get_contact(contact_id, opts = {})
-      get_contact_with_http_info(contact_id, opts)
-      nil
+      data, _status_code, _headers = get_contact_with_http_info(contact_id, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Contact, Integer, Hash)>] Contact data, response status code and response headers
     def get_contact_with_http_info(contact_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_contact ...'
@@ -1965,6 +2025,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -1973,7 +2035,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Contact'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -1997,15 +2059,15 @@ module Boundry
 
     # @param contact_property_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactProperty]
     def get_contact_property(contact_property_id, opts = {})
-      get_contact_property_with_http_info(contact_property_id, opts)
-      nil
+      data, _status_code, _headers = get_contact_property_with_http_info(contact_property_id, opts)
+      data
     end
 
     # @param contact_property_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactProperty, Integer, Hash)>] ContactProperty data, response status code and response headers
     def get_contact_property_with_http_info(contact_property_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_contact_property ...'
@@ -2022,6 +2084,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2030,7 +2094,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactProperty'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2054,15 +2118,15 @@ module Boundry
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactTopicList]
     def get_contact_topics(contact_id, opts = {})
-      get_contact_topics_with_http_info(contact_id, opts)
-      nil
+      data, _status_code, _headers = get_contact_topics_with_http_info(contact_id, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactTopicList, Integer, Hash)>] ContactTopicList data, response status code and response headers
     def get_contact_topics_with_http_info(contact_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_contact_topics ...'
@@ -2079,6 +2143,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2087,7 +2153,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactTopicList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2231,15 +2297,15 @@ module Boundry
 
     # @param claim_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [DomainClaim]
     def get_domain_claim(claim_id, opts = {})
-      get_domain_claim_with_http_info(claim_id, opts)
-      nil
+      data, _status_code, _headers = get_domain_claim_with_http_info(claim_id, opts)
+      data
     end
 
     # @param claim_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(DomainClaim, Integer, Hash)>] DomainClaim data, response status code and response headers
     def get_domain_claim_with_http_info(claim_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_domain_claim ...'
@@ -2256,6 +2322,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2264,7 +2332,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'DomainClaim'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2415,10 +2483,10 @@ module Boundry
     # @param metrics [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :dimensions 
-    # @return [nil]
+    # @return [EmailMetrics]
     def get_email_metrics(start_date, end_date, metrics, opts = {})
-      get_email_metrics_with_http_info(start_date, end_date, metrics, opts)
-      nil
+      data, _status_code, _headers = get_email_metrics_with_http_info(start_date, end_date, metrics, opts)
+      data
     end
 
     # @param start_date [Date] 
@@ -2426,7 +2494,7 @@ module Boundry
     # @param metrics [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :dimensions 
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(EmailMetrics, Integer, Hash)>] EmailMetrics data, response status code and response headers
     def get_email_metrics_with_http_info(start_date, end_date, metrics, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_email_metrics ...'
@@ -2455,6 +2523,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2463,7 +2533,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'EmailMetrics'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2546,15 +2616,15 @@ module Boundry
 
     # @param log_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [RequestLog]
     def get_log(log_id, opts = {})
-      get_log_with_http_info(log_id, opts)
-      nil
+      data, _status_code, _headers = get_log_with_http_info(log_id, opts)
+      data
     end
 
     # @param log_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(RequestLog, Integer, Hash)>] RequestLog data, response status code and response headers
     def get_log_with_http_info(log_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_log ...'
@@ -2571,6 +2641,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2579,7 +2651,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'RequestLog'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2845,15 +2917,15 @@ module Boundry
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Segment]
     def get_segment(segment_id, opts = {})
-      get_segment_with_http_info(segment_id, opts)
-      nil
+      data, _status_code, _headers = get_segment_with_http_info(segment_id, opts)
+      data
     end
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Segment, Integer, Hash)>] Segment data, response status code and response headers
     def get_segment_with_http_info(segment_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_segment ...'
@@ -2870,6 +2942,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2878,7 +2952,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Segment'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -2902,15 +2976,15 @@ module Boundry
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [SegmentMetrics]
     def get_segment_metrics(segment_id, opts = {})
-      get_segment_metrics_with_http_info(segment_id, opts)
-      nil
+      data, _status_code, _headers = get_segment_metrics_with_http_info(segment_id, opts)
+      data
     end
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(SegmentMetrics, Integer, Hash)>] SegmentMetrics data, response status code and response headers
     def get_segment_metrics_with_http_info(segment_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_segment_metrics ...'
@@ -2927,6 +3001,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -2935,7 +3011,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SegmentMetrics'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3079,15 +3155,15 @@ module Boundry
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Template]
     def get_template(template_id, opts = {})
-      get_template_with_http_info(template_id, opts)
-      nil
+      data, _status_code, _headers = get_template_with_http_info(template_id, opts)
+      data
     end
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Template, Integer, Hash)>] Template data, response status code and response headers
     def get_template_with_http_info(template_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_template ...'
@@ -3104,6 +3180,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3112,7 +3190,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Template'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3136,15 +3214,15 @@ module Boundry
 
     # @param topic_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Topic]
     def get_topic(topic_id, opts = {})
-      get_topic_with_http_info(topic_id, opts)
-      nil
+      data, _status_code, _headers = get_topic_with_http_info(topic_id, opts)
+      data
     end
 
     # @param topic_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Topic, Integer, Hash)>] Topic data, response status code and response headers
     def get_topic_with_http_info(topic_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_topic ...'
@@ -3161,6 +3239,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3169,7 +3249,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Topic'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3193,15 +3273,15 @@ module Boundry
 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Webhook]
     def get_webhook(webhook_id, opts = {})
-      get_webhook_with_http_info(webhook_id, opts)
-      nil
+      data, _status_code, _headers = get_webhook_with_http_info(webhook_id, opts)
+      data
     end
 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Webhook, Integer, Hash)>] Webhook data, response status code and response headers
     def get_webhook_with_http_info(webhook_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_webhook ...'
@@ -3218,6 +3298,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3226,7 +3308,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Webhook'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3251,16 +3333,16 @@ module Boundry
     # @param webhook_id [String] 
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [WebhookEvent]
     def get_webhook_event(webhook_id, event_id, opts = {})
-      get_webhook_event_with_http_info(webhook_id, event_id, opts)
-      nil
+      data, _status_code, _headers = get_webhook_event_with_http_info(webhook_id, event_id, opts)
+      data
     end
 
     # @param webhook_id [String] 
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(WebhookEvent, Integer, Hash)>] WebhookEvent data, response status code and response headers
     def get_webhook_event_with_http_info(webhook_id, event_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.get_webhook_event ...'
@@ -3281,6 +3363,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3289,7 +3373,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'WebhookEvent'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3365,14 +3449,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ApiKeyList]
     def list_api_keys(opts = {})
-      list_api_keys_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_api_keys_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ApiKeyList, Integer, Hash)>] ApiKeyList data, response status code and response headers
     def list_api_keys_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_api_keys ...'
@@ -3385,6 +3469,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3393,7 +3479,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ApiKeyList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3417,15 +3503,15 @@ module Boundry
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [BroadcastClickedLinkList]
     def list_broadcast_clicked_links(broadcast_id, opts = {})
-      list_broadcast_clicked_links_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = list_broadcast_clicked_links_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastClickedLinkList, Integer, Hash)>] BroadcastClickedLinkList data, response status code and response headers
     def list_broadcast_clicked_links_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_broadcast_clicked_links ...'
@@ -3442,6 +3528,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3450,7 +3538,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastClickedLinkList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3475,16 +3563,16 @@ module Boundry
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :type 
-    # @return [nil]
+    # @return [BroadcastRecipientList]
     def list_broadcast_recipients(broadcast_id, opts = {})
-      list_broadcast_recipients_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = list_broadcast_recipients_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :type 
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastRecipientList, Integer, Hash)>] BroadcastRecipientList data, response status code and response headers
     def list_broadcast_recipients_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_broadcast_recipients ...'
@@ -3502,6 +3590,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3510,7 +3600,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastRecipientList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3533,14 +3623,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [BroadcastList]
     def list_broadcasts(opts = {})
-      list_broadcasts_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_broadcasts_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastList, Integer, Hash)>] BroadcastList data, response status code and response headers
     def list_broadcasts_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_broadcasts ...'
@@ -3553,6 +3643,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3561,7 +3653,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3584,14 +3676,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactPropertyList]
     def list_contact_properties(opts = {})
-      list_contact_properties_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_contact_properties_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactPropertyList, Integer, Hash)>] ContactPropertyList data, response status code and response headers
     def list_contact_properties_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_contact_properties ...'
@@ -3604,6 +3696,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3612,7 +3706,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactPropertyList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3636,15 +3730,15 @@ module Boundry
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [SegmentList]
     def list_contact_segments(contact_id, opts = {})
-      list_contact_segments_with_http_info(contact_id, opts)
-      nil
+      data, _status_code, _headers = list_contact_segments_with_http_info(contact_id, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(SegmentList, Integer, Hash)>] SegmentList data, response status code and response headers
     def list_contact_segments_with_http_info(contact_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_contact_segments ...'
@@ -3661,6 +3755,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3669,7 +3765,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SegmentList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -3692,14 +3788,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactList]
     def list_contacts(opts = {})
-      list_contacts_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_contacts_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactList, Integer, Hash)>] ContactList data, response status code and response headers
     def list_contacts_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_contacts ...'
@@ -3712,6 +3808,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -3720,7 +3818,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4011,14 +4109,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [RequestLogList]
     def list_logs(opts = {})
-      list_logs_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_logs_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(RequestLogList, Integer, Hash)>] RequestLogList data, response status code and response headers
     def list_logs_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_logs ...'
@@ -4031,6 +4129,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4039,7 +4139,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'RequestLogList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4062,14 +4162,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [OAuthGrantList]
     def list_o_auth_grants(opts = {})
-      list_o_auth_grants_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_o_auth_grants_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthGrantList, Integer, Hash)>] OAuthGrantList data, response status code and response headers
     def list_o_auth_grants_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_o_auth_grants ...'
@@ -4082,6 +4182,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4090,7 +4192,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthGrantList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4336,15 +4438,15 @@ module Boundry
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactList]
     def list_segment_contacts(segment_id, opts = {})
-      list_segment_contacts_with_http_info(segment_id, opts)
-      nil
+      data, _status_code, _headers = list_segment_contacts_with_http_info(segment_id, opts)
+      data
     end
 
     # @param segment_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactList, Integer, Hash)>] ContactList data, response status code and response headers
     def list_segment_contacts_with_http_info(segment_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_segment_contacts ...'
@@ -4361,6 +4463,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4369,7 +4473,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4392,14 +4496,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [SegmentList]
     def list_segments(opts = {})
-      list_segments_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_segments_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(SegmentList, Integer, Hash)>] SegmentList data, response status code and response headers
     def list_segments_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_segments ...'
@@ -4412,6 +4516,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4420,7 +4526,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'SegmentList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4562,14 +4668,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [TemplateList]
     def list_templates(opts = {})
-      list_templates_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_templates_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(TemplateList, Integer, Hash)>] TemplateList data, response status code and response headers
     def list_templates_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_templates ...'
@@ -4582,6 +4688,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4590,7 +4698,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'TemplateList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4613,14 +4721,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [TopicList]
     def list_topics(opts = {})
-      list_topics_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_topics_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(TopicList, Integer, Hash)>] TopicList data, response status code and response headers
     def list_topics_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_topics ...'
@@ -4633,6 +4741,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4641,7 +4751,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'TopicList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4666,16 +4776,16 @@ module Boundry
     # @param webhook_id [String] 
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [WebhookAttemptList]
     def list_webhook_attempts(webhook_id, event_id, opts = {})
-      list_webhook_attempts_with_http_info(webhook_id, event_id, opts)
-      nil
+      data, _status_code, _headers = list_webhook_attempts_with_http_info(webhook_id, event_id, opts)
+      data
     end
 
     # @param webhook_id [String] 
     # @param event_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(WebhookAttemptList, Integer, Hash)>] WebhookAttemptList data, response status code and response headers
     def list_webhook_attempts_with_http_info(webhook_id, event_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_webhook_attempts ...'
@@ -4696,6 +4806,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4704,7 +4816,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'WebhookAttemptList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4728,15 +4840,15 @@ module Boundry
 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [WebhookEventList]
     def list_webhook_events(webhook_id, opts = {})
-      list_webhook_events_with_http_info(webhook_id, opts)
-      nil
+      data, _status_code, _headers = list_webhook_events_with_http_info(webhook_id, opts)
+      data
     end
 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(WebhookEventList, Integer, Hash)>] WebhookEventList data, response status code and response headers
     def list_webhook_events_with_http_info(webhook_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_webhook_events ...'
@@ -4753,6 +4865,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4761,7 +4875,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'WebhookEventList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4784,14 +4898,14 @@ module Boundry
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [WebhookList]
     def list_webhooks(opts = {})
-      list_webhooks_with_http_info(opts)
-      nil
+      data, _status_code, _headers = list_webhooks_with_http_info(opts)
+      data
     end
 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(WebhookList, Integer, Hash)>] WebhookList data, response status code and response headers
     def list_webhooks_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.list_webhooks ...'
@@ -4804,6 +4918,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4812,7 +4928,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'WebhookList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4916,15 +5032,15 @@ module Boundry
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Template]
     def publish_template(template_id, opts = {})
-      publish_template_with_http_info(template_id, opts)
-      nil
+      data, _status_code, _headers = publish_template_with_http_info(template_id, opts)
+      data
     end
 
     # @param template_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Template, Integer, Hash)>] Template data, response status code and response headers
     def publish_template_with_http_info(template_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.publish_template ...'
@@ -4941,6 +5057,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -4949,7 +5067,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Template'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -4973,15 +5091,15 @@ module Boundry
 
     # @param o_auth_client_registration [OAuthClientRegistration] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [OAuthClientCredentials]
     def register_o_auth_client(o_auth_client_registration, opts = {})
-      register_o_auth_client_with_http_info(o_auth_client_registration, opts)
-      nil
+      data, _status_code, _headers = register_o_auth_client_with_http_info(o_auth_client_registration, opts)
+      data
     end
 
     # @param o_auth_client_registration [OAuthClientRegistration] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthClientCredentials, Integer, Hash)>] OAuthClientCredentials data, response status code and response headers
     def register_o_auth_client_with_http_info(o_auth_client_registration, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.register_o_auth_client ...'
@@ -4998,6 +5116,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -5011,7 +5131,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_client_registration)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthClientCredentials'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || []
@@ -5371,15 +5491,15 @@ module Boundry
 
     # @param grant_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [OAuthGrantRevocation]
     def revoke_o_auth_grant(grant_id, opts = {})
-      revoke_o_auth_grant_with_http_info(grant_id, opts)
-      nil
+      data, _status_code, _headers = revoke_o_auth_grant_with_http_info(grant_id, opts)
+      data
     end
 
     # @param grant_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(OAuthGrantRevocation, Integer, Hash)>] OAuthGrantRevocation data, response status code and response headers
     def revoke_o_auth_grant_with_http_info(grant_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.revoke_o_auth_grant ...'
@@ -5396,6 +5516,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -5404,7 +5526,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'OAuthGrantRevocation'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -5426,18 +5548,24 @@ module Boundry
       return data, status_code, headers
     end
 
+    # @param o_auth_revocation_request [OAuthRevocationRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
-    def revoke_o_auth_token(opts = {})
-      revoke_o_auth_token_with_http_info(opts)
-      nil
+    # @return [Object]
+    def revoke_o_auth_token(o_auth_revocation_request, opts = {})
+      data, _status_code, _headers = revoke_o_auth_token_with_http_info(o_auth_revocation_request, opts)
+      data
     end
 
+    # @param o_auth_revocation_request [OAuthRevocationRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def revoke_o_auth_token_with_http_info(opts = {})
+    # @return [Array<(Object, Integer, Hash)>] Object data, response status code and response headers
+    def revoke_o_auth_token_with_http_info(o_auth_revocation_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.revoke_o_auth_token ...'
+      end
+      # verify the required parameter 'o_auth_revocation_request' is set
+      if @api_client.config.client_side_validation && o_auth_revocation_request.nil?
+        fail ArgumentError, "Missing the required parameter 'o_auth_revocation_request' when calling DefaultApi.revoke_o_auth_token"
       end
       # resource path
       local_var_path = '/oauth/revoke'
@@ -5447,15 +5575,22 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_revocation_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Object'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || []
@@ -5543,15 +5678,15 @@ module Boundry
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [BroadcastDispatch]
     def send_broadcast(broadcast_id, opts = {})
-      send_broadcast_with_http_info(broadcast_id, opts)
-      nil
+      data, _status_code, _headers = send_broadcast_with_http_info(broadcast_id, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(BroadcastDispatch, Integer, Hash)>] BroadcastDispatch data, response status code and response headers
     def send_broadcast_with_http_info(broadcast_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.send_broadcast ...'
@@ -5568,6 +5703,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -5576,7 +5713,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'BroadcastDispatch'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -5755,16 +5892,16 @@ module Boundry
     # @param broadcast_id [String] 
     # @param broadcast_input [BroadcastInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Broadcast]
     def update_broadcast(broadcast_id, broadcast_input, opts = {})
-      update_broadcast_with_http_info(broadcast_id, broadcast_input, opts)
-      nil
+      data, _status_code, _headers = update_broadcast_with_http_info(broadcast_id, broadcast_input, opts)
+      data
     end
 
     # @param broadcast_id [String] 
     # @param broadcast_input [BroadcastInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Broadcast, Integer, Hash)>] Broadcast data, response status code and response headers
     def update_broadcast_with_http_info(broadcast_id, broadcast_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_broadcast ...'
@@ -5785,6 +5922,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -5798,7 +5937,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(broadcast_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Broadcast'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -5823,16 +5962,16 @@ module Boundry
     # @param contact_id [String] 
     # @param contact_input [ContactInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Contact]
     def update_contact(contact_id, contact_input, opts = {})
-      update_contact_with_http_info(contact_id, contact_input, opts)
-      nil
+      data, _status_code, _headers = update_contact_with_http_info(contact_id, contact_input, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param contact_input [ContactInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Contact, Integer, Hash)>] Contact data, response status code and response headers
     def update_contact_with_http_info(contact_id, contact_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_contact ...'
@@ -5853,6 +5992,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -5866,7 +6007,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(contact_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Contact'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -5889,23 +6030,29 @@ module Boundry
     end
 
     # @param contact_property_id [String] 
+    # @param contact_property_update_input [ContactPropertyUpdateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
-    def update_contact_property(contact_property_id, opts = {})
-      update_contact_property_with_http_info(contact_property_id, opts)
-      nil
+    # @return [ContactProperty]
+    def update_contact_property(contact_property_id, contact_property_update_input, opts = {})
+      data, _status_code, _headers = update_contact_property_with_http_info(contact_property_id, contact_property_update_input, opts)
+      data
     end
 
     # @param contact_property_id [String] 
+    # @param contact_property_update_input [ContactPropertyUpdateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def update_contact_property_with_http_info(contact_property_id, opts = {})
+    # @return [Array<(ContactProperty, Integer, Hash)>] ContactProperty data, response status code and response headers
+    def update_contact_property_with_http_info(contact_property_id, contact_property_update_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_contact_property ...'
       end
       # verify the required parameter 'contact_property_id' is set
       if @api_client.config.client_side_validation && contact_property_id.nil?
         fail ArgumentError, "Missing the required parameter 'contact_property_id' when calling DefaultApi.update_contact_property"
+      end
+      # verify the required parameter 'contact_property_update_input' is set
+      if @api_client.config.client_side_validation && contact_property_update_input.nil?
+        fail ArgumentError, "Missing the required parameter 'contact_property_update_input' when calling DefaultApi.update_contact_property"
       end
       # resource path
       local_var_path = '/contact-properties/{contact_property_id}'.sub('{contact_property_id}', CGI.escape(contact_property_id.to_s))
@@ -5915,15 +6062,22 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(contact_property_update_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactProperty'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -5948,16 +6102,16 @@ module Boundry
     # @param contact_id [String] 
     # @param update_contact_topics_request [UpdateContactTopicsRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [ContactTopicList]
     def update_contact_topics(contact_id, update_contact_topics_request, opts = {})
-      update_contact_topics_with_http_info(contact_id, update_contact_topics_request, opts)
-      nil
+      data, _status_code, _headers = update_contact_topics_with_http_info(contact_id, update_contact_topics_request, opts)
+      data
     end
 
     # @param contact_id [String] 
     # @param update_contact_topics_request [UpdateContactTopicsRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(ContactTopicList, Integer, Hash)>] ContactTopicList data, response status code and response headers
     def update_contact_topics_with_http_info(contact_id, update_contact_topics_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_contact_topics ...'
@@ -5978,6 +6132,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -5991,7 +6147,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(update_contact_topics_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'ContactTopicList'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6016,16 +6172,16 @@ module Boundry
     # @param domain_id [String] 
     # @param update_domain_request [UpdateDomainRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Domain]
     def update_domain(domain_id, update_domain_request, opts = {})
-      update_domain_with_http_info(domain_id, update_domain_request, opts)
-      nil
+      data, _status_code, _headers = update_domain_with_http_info(domain_id, update_domain_request, opts)
+      data
     end
 
     # @param domain_id [String] 
     # @param update_domain_request [UpdateDomainRequest] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Domain, Integer, Hash)>] Domain data, response status code and response headers
     def update_domain_with_http_info(domain_id, update_domain_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_domain ...'
@@ -6046,6 +6202,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -6059,7 +6217,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(update_domain_request)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Domain'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6154,16 +6312,16 @@ module Boundry
     # @param template_id [String] 
     # @param template_input [TemplateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Template]
     def update_template(template_id, template_input, opts = {})
-      update_template_with_http_info(template_id, template_input, opts)
-      nil
+      data, _status_code, _headers = update_template_with_http_info(template_id, template_input, opts)
+      data
     end
 
     # @param template_id [String] 
     # @param template_input [TemplateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Template, Integer, Hash)>] Template data, response status code and response headers
     def update_template_with_http_info(template_id, template_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_template ...'
@@ -6184,6 +6342,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -6197,7 +6357,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(template_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Template'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6222,16 +6382,16 @@ module Boundry
     # @param topic_id [String] 
     # @param topic_input [TopicInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [Topic]
     def update_topic(topic_id, topic_input, opts = {})
-      update_topic_with_http_info(topic_id, topic_input, opts)
-      nil
+      data, _status_code, _headers = update_topic_with_http_info(topic_id, topic_input, opts)
+      data
     end
 
     # @param topic_id [String] 
     # @param topic_input [TopicInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(Topic, Integer, Hash)>] Topic data, response status code and response headers
     def update_topic_with_http_info(topic_id, topic_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_topic ...'
@@ -6252,6 +6412,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
       # HTTP header 'Content-Type'
       content_type = @api_client.select_header_content_type(['application/json'])
       if !content_type.nil?
@@ -6265,7 +6427,7 @@ module Boundry
       post_body = opts[:debug_body] || @api_client.object_to_http_body(topic_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Topic'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6288,23 +6450,29 @@ module Boundry
     end
 
     # @param webhook_id [String] 
+    # @param webhook_update_input [WebhookUpdateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
-    def update_webhook(webhook_id, opts = {})
-      update_webhook_with_http_info(webhook_id, opts)
-      nil
+    # @return [Webhook]
+    def update_webhook(webhook_id, webhook_update_input, opts = {})
+      data, _status_code, _headers = update_webhook_with_http_info(webhook_id, webhook_update_input, opts)
+      data
     end
 
     # @param webhook_id [String] 
+    # @param webhook_update_input [WebhookUpdateInput] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
-    def update_webhook_with_http_info(webhook_id, opts = {})
+    # @return [Array<(Webhook, Integer, Hash)>] Webhook data, response status code and response headers
+    def update_webhook_with_http_info(webhook_id, webhook_update_input, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.update_webhook ...'
       end
       # verify the required parameter 'webhook_id' is set
       if @api_client.config.client_side_validation && webhook_id.nil?
         fail ArgumentError, "Missing the required parameter 'webhook_id' when calling DefaultApi.update_webhook"
+      end
+      # verify the required parameter 'webhook_update_input' is set
+      if @api_client.config.client_side_validation && webhook_update_input.nil?
+        fail ArgumentError, "Missing the required parameter 'webhook_update_input' when calling DefaultApi.update_webhook"
       end
       # resource path
       local_var_path = '/webhooks/{webhook_id}'.sub('{webhook_id}', CGI.escape(webhook_id.to_s))
@@ -6314,15 +6482,22 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(webhook_update_input)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'Webhook'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6346,15 +6521,15 @@ module Boundry
 
     # @param domain_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [DomainVerification]
     def verify_domain(domain_id, opts = {})
-      verify_domain_with_http_info(domain_id, opts)
-      nil
+      data, _status_code, _headers = verify_domain_with_http_info(domain_id, opts)
+      data
     end
 
     # @param domain_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(DomainVerification, Integer, Hash)>] DomainVerification data, response status code and response headers
     def verify_domain_with_http_info(domain_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.verify_domain ...'
@@ -6371,6 +6546,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -6379,7 +6556,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'DomainVerification'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
@@ -6403,15 +6580,15 @@ module Boundry
 
     # @param claim_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [DomainClaim]
     def verify_domain_claim(claim_id, opts = {})
-      verify_domain_claim_with_http_info(claim_id, opts)
-      nil
+      data, _status_code, _headers = verify_domain_claim_with_http_info(claim_id, opts)
+      data
     end
 
     # @param claim_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(DomainClaim, Integer, Hash)>] DomainClaim data, response status code and response headers
     def verify_domain_claim_with_http_info(claim_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: DefaultApi.verify_domain_claim ...'
@@ -6428,6 +6605,8 @@ module Boundry
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -6436,7 +6615,7 @@ module Boundry
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'DomainClaim'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['projectBearer']
