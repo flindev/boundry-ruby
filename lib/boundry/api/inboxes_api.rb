@@ -600,7 +600,7 @@ module Boundry
     # Sends the email to new recipients with the original quoted below an optional note, and with the original's attachments. The subject defaults to `Fwd: ` plus the thread subject, and the forward stays in the thread. A forward sends the contents of a received email, so the API key needs full access, not only permission to send. Same checks as `POST /emails`.
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param forward_inbox_thread_email_request [ForwardInboxThreadEmailRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key 
@@ -614,7 +614,7 @@ module Boundry
     # Sends the email to new recipients with the original quoted below an optional note, and with the original&#39;s attachments. The subject defaults to &#x60;Fwd: &#x60; plus the thread subject, and the forward stays in the thread. A forward sends the contents of a received email, so the API key needs full access, not only permission to send. Same checks as &#x60;POST /emails&#x60;.
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param forward_inbox_thread_email_request [ForwardInboxThreadEmailRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key 
@@ -893,7 +893,7 @@ module Boundry
     # Get an email in a thread
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param [Hash] opts the optional parameters
     # @return [InboxEmail]
     def get_inbox_thread_email(inbox_id, thread_id, email_id, opts = {})
@@ -904,7 +904,7 @@ module Boundry
     # Get an email in a thread
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param [Hash] opts the optional parameters
     # @return [Array<(InboxEmail, Integer, Hash)>] InboxEmail data, response status code and response headers
     def get_inbox_thread_email_with_http_info(inbox_id, thread_id, email_id, opts = {})
@@ -1434,7 +1434,7 @@ module Boundry
     # Boundry sets In-Reply-To and References and chooses the recipient: the Reply-To (else the sender) of a received email, or the original recipients of one of your own emails. `reply_all` copies everyone else the email was sent or copied to, except the inbox the reply is sent from. The reply is sent from the inbox address under the inbox's `from_name`, and the address must be on a verified sending domain of the project. The subject defaults to `Re: ` plus the thread subject. The reply goes through the same checks as `POST /emails`: billing, suppressions, domain sending policy and idempotency, and the thread keeps it. A sending-only API key can reply.
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param reply_to_inbox_thread_email_request [ReplyToInboxThreadEmailRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key 
@@ -1448,7 +1448,7 @@ module Boundry
     # Boundry sets In-Reply-To and References and chooses the recipient: the Reply-To (else the sender) of a received email, or the original recipients of one of your own emails. &#x60;reply_all&#x60; copies everyone else the email was sent or copied to, except the inbox the reply is sent from. The reply is sent from the inbox address under the inbox&#39;s &#x60;from_name&#x60;, and the address must be on a verified sending domain of the project. The subject defaults to &#x60;Re: &#x60; plus the thread subject. The reply goes through the same checks as &#x60;POST /emails&#x60;: billing, suppressions, domain sending policy and idempotency, and the thread keeps it. A sending-only API key can reply.
     # @param inbox_id [String] The inbox ID (&#x60;ibx_...&#x60;) or the inbox address, such as &#x60;support@example.com&#x60;. An address on a domain the project does not own, or an inbox that was deleted, returns 404.
     # @param thread_id [String] The thread ID (&#x60;thr_...&#x60;).
-    # @param email_id [String] 
+    # @param email_id [String] The received email ID (&#x60;inb_...&#x60;) or sent email ID (&#x60;msg_...&#x60;) in the thread.
     # @param reply_to_inbox_thread_email_request [ReplyToInboxThreadEmailRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :idempotency_key 
