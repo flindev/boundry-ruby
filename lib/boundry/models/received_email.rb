@@ -23,6 +23,9 @@ module Boundry
     # The RFC 5322 Message-ID assigned to the email, when available.
     attr_accessor :message_id
 
+    # The email thread (`thr_...`) this email belongs to.
+    attr_accessor :thread_id
+
     # The sender address, with an optional display name.
     attr_accessor :from
 
@@ -68,6 +71,7 @@ module Boundry
         :'object' => :'object',
         :'id' => :'id',
         :'message_id' => :'message_id',
+        :'thread_id' => :'thread_id',
         :'from' => :'from',
         :'to' => :'to',
         :'cc' => :'cc',
@@ -100,6 +104,7 @@ module Boundry
         :'object' => :'Object',
         :'id' => :'String',
         :'message_id' => :'String',
+        :'thread_id' => :'String',
         :'from' => :'String',
         :'to' => :'Array<String>',
         :'cc' => :'Array<String>',
@@ -160,6 +165,10 @@ module Boundry
 
       if attributes.key?(:'message_id')
         self.message_id = attributes[:'message_id']
+      end
+
+      if attributes.key?(:'thread_id')
+        self.thread_id = attributes[:'thread_id']
       end
 
       if attributes.key?(:'from')
@@ -348,6 +357,7 @@ module Boundry
           object == o.object &&
           id == o.id &&
           message_id == o.message_id &&
+          thread_id == o.thread_id &&
           from == o.from &&
           to == o.to &&
           cc == o.cc &&
@@ -372,7 +382,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [object, id, message_id, from, to, cc, bcc, reply_to, subject, html, text, headers, tags, last_event, scheduled_at, created_at].hash
+      [object, id, message_id, thread_id, from, to, cc, bcc, reply_to, subject, html, text, headers, tags, last_event, scheduled_at, created_at].hash
     end
 
     # Builds the object from hash

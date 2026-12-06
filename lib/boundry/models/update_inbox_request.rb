@@ -14,19 +14,17 @@ require 'date'
 require 'time'
 
 module Boundry
-  class EmailThread < ApiModelBase
-    attr_accessor :object
+  class UpdateInboxRequest < ApiModelBase
+    attr_accessor :name
 
-    attr_accessor :thread_id
-
-    attr_accessor :data
+    # An empty string removes it.
+    attr_accessor :from_name
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'object' => :'object',
-        :'thread_id' => :'thread_id',
-        :'data' => :'data'
+        :'name' => :'name',
+        :'from_name' => :'from_name'
       }
     end
 
@@ -43,17 +41,14 @@ module Boundry
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'object' => :'Object',
-        :'thread_id' => :'String',
-        :'data' => :'Array<EmailThreadItem>'
+        :'name' => :'String',
+        :'from_name' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'object',
-        :'thread_id',
       ])
     end
 
@@ -61,36 +56,24 @@ module Boundry
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       if (!attributes.is_a?(Hash))
-        fail ArgumentError, "The input argument (attributes) must be a hash in `Boundry::EmailThread` initialize method"
+        fail ArgumentError, "The input argument (attributes) must be a hash in `Boundry::UpdateInboxRequest` initialize method"
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       acceptable_attribute_map = self.class.acceptable_attribute_map
       attributes = attributes.each_with_object({}) { |(k, v), h|
         if (!acceptable_attribute_map.key?(k.to_sym))
-          fail ArgumentError, "`#{k}` is not a valid attribute in `Boundry::EmailThread`. Please check the name to make sure it's valid. List of attributes: " + acceptable_attribute_map.keys.inspect
+          fail ArgumentError, "`#{k}` is not a valid attribute in `Boundry::UpdateInboxRequest`. Please check the name to make sure it's valid. List of attributes: " + acceptable_attribute_map.keys.inspect
         end
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'object')
-        self.object = attributes[:'object']
-      else
-        self.object = nil
+      if attributes.key?(:'name')
+        self.name = attributes[:'name']
       end
 
-      if attributes.key?(:'thread_id')
-        self.thread_id = attributes[:'thread_id']
-      else
-        self.thread_id = nil
-      end
-
-      if attributes.key?(:'data')
-        if (value = attributes[:'data']).is_a?(Array)
-          self.data = value
-        end
-      else
-        self.data = nil
+      if attributes.key?(:'from_name')
+        self.from_name = attributes[:'from_name']
       end
     end
 
@@ -99,8 +82,16 @@ module Boundry
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @data.nil?
-        invalid_properties.push('invalid value for "data", data cannot be nil.')
+      if !@name.nil? && @name.to_s.length > 64
+        invalid_properties.push('invalid value for "name", the character length must be smaller than or equal to 64.')
+      end
+
+      if !@name.nil? && @name.to_s.length < 1
+        invalid_properties.push('invalid value for "name", the character length must be greater than or equal to 1.')
+      end
+
+      if !@from_name.nil? && @from_name.to_s.length > 78
+        invalid_properties.push('invalid value for "from_name", the character length must be smaller than or equal to 78.')
       end
 
       invalid_properties
@@ -110,18 +101,42 @@ module Boundry
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @data.nil?
+      return false if !@name.nil? && @name.to_s.length > 64
+      return false if !@name.nil? && @name.to_s.length < 1
+      return false if !@from_name.nil? && @from_name.to_s.length > 78
       true
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] data Value to be assigned
-    def data=(data)
-      if data.nil?
-        fail ArgumentError, 'data cannot be nil'
+    # @param [Object] name Value to be assigned
+    def name=(name)
+      if name.nil?
+        fail ArgumentError, 'name cannot be nil'
       end
 
-      @data = data
+      if name.to_s.length > 64
+        fail ArgumentError, 'invalid value for "name", the character length must be smaller than or equal to 64.'
+      end
+
+      if name.to_s.length < 1
+        fail ArgumentError, 'invalid value for "name", the character length must be greater than or equal to 1.'
+      end
+
+      @name = name
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] from_name Value to be assigned
+    def from_name=(from_name)
+      if from_name.nil?
+        fail ArgumentError, 'from_name cannot be nil'
+      end
+
+      if from_name.to_s.length > 78
+        fail ArgumentError, 'invalid value for "from_name", the character length must be smaller than or equal to 78.'
+      end
+
+      @from_name = from_name
     end
 
     # Checks equality by comparing each attribute.
@@ -129,9 +144,8 @@ module Boundry
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          object == o.object &&
-          thread_id == o.thread_id &&
-          data == o.data
+          name == o.name &&
+          from_name == o.from_name
     end
 
     # @see the `==` method
@@ -143,7 +157,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [object, thread_id, data].hash
+      [name, from_name].hash
     end
 
     # Builds the object from hash

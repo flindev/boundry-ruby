@@ -14,22 +14,13 @@ require 'date'
 require 'time'
 
 module Boundry
-  class EmailThreadItem < ApiModelBase
-    attr_accessor :id
+  # The `data` of `inbox.created` and `inbox.updated`.
+  class InboxLifecycleEventData < ApiModelBase
+    attr_accessor :source
 
-    attr_accessor :direction
+    attr_accessor :inbox_id
 
-    attr_accessor :from
-
-    attr_accessor :to
-
-    attr_accessor :subject
-
-    attr_accessor :message_id
-
-    attr_accessor :in_reply_to
-
-    attr_accessor :created_at
+    attr_accessor :inbox
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -56,14 +47,9 @@ module Boundry
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'id' => :'id',
-        :'direction' => :'direction',
-        :'from' => :'from',
-        :'to' => :'to',
-        :'subject' => :'subject',
-        :'message_id' => :'message_id',
-        :'in_reply_to' => :'in_reply_to',
-        :'created_at' => :'created_at'
+        :'source' => :'source',
+        :'inbox_id' => :'inbox_id',
+        :'inbox' => :'inbox'
       }
     end
 
@@ -80,24 +66,15 @@ module Boundry
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'id' => :'String',
-        :'direction' => :'String',
-        :'from' => :'String',
-        :'to' => :'Array<String>',
-        :'subject' => :'String',
-        :'message_id' => :'String',
-        :'in_reply_to' => :'String',
-        :'created_at' => :'Time'
+        :'source' => :'String',
+        :'inbox_id' => :'String',
+        :'inbox' => :'Inbox'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'subject',
-        :'message_id',
-        :'in_reply_to',
-        :'created_at'
       ])
     end
 
@@ -105,62 +82,34 @@ module Boundry
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
       if (!attributes.is_a?(Hash))
-        fail ArgumentError, "The input argument (attributes) must be a hash in `Boundry::EmailThreadItem` initialize method"
+        fail ArgumentError, "The input argument (attributes) must be a hash in `Boundry::InboxLifecycleEventData` initialize method"
       end
 
       # check to see if the attribute exists and convert string to symbol for hash key
       acceptable_attribute_map = self.class.acceptable_attribute_map
       attributes = attributes.each_with_object({}) { |(k, v), h|
         if (!acceptable_attribute_map.key?(k.to_sym))
-          fail ArgumentError, "`#{k}` is not a valid attribute in `Boundry::EmailThreadItem`. Please check the name to make sure it's valid. List of attributes: " + acceptable_attribute_map.keys.inspect
+          fail ArgumentError, "`#{k}` is not a valid attribute in `Boundry::InboxLifecycleEventData`. Please check the name to make sure it's valid. List of attributes: " + acceptable_attribute_map.keys.inspect
         end
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'id')
-        self.id = attributes[:'id']
+      if attributes.key?(:'source')
+        self.source = attributes[:'source']
       else
-        self.id = nil
+        self.source = nil
       end
 
-      if attributes.key?(:'direction')
-        self.direction = attributes[:'direction']
+      if attributes.key?(:'inbox_id')
+        self.inbox_id = attributes[:'inbox_id']
       else
-        self.direction = nil
+        self.inbox_id = nil
       end
 
-      if attributes.key?(:'from')
-        self.from = attributes[:'from']
+      if attributes.key?(:'inbox')
+        self.inbox = attributes[:'inbox']
       else
-        self.from = nil
-      end
-
-      if attributes.key?(:'to')
-        if (value = attributes[:'to']).is_a?(Array)
-          self.to = value
-        end
-      else
-        self.to = nil
-      end
-
-      if attributes.key?(:'subject')
-        self.subject = attributes[:'subject']
-      else
-        self.subject = nil
-      end
-
-      if attributes.key?(:'message_id')
-        self.message_id = attributes[:'message_id']
-      end
-
-      if attributes.key?(:'in_reply_to')
-        self.in_reply_to = attributes[:'in_reply_to']
-      end
-
-      if attributes.key?(:'created_at')
-        self.created_at = attributes[:'created_at']
-      else
-        self.created_at = nil
+        self.inbox = nil
       end
     end
 
@@ -169,20 +118,16 @@ module Boundry
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @id.nil?
-        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      if @source.nil?
+        invalid_properties.push('invalid value for "source", source cannot be nil.')
       end
 
-      if @direction.nil?
-        invalid_properties.push('invalid value for "direction", direction cannot be nil.')
+      if @inbox_id.nil?
+        invalid_properties.push('invalid value for "inbox_id", inbox_id cannot be nil.')
       end
 
-      if @from.nil?
-        invalid_properties.push('invalid value for "from", from cannot be nil.')
-      end
-
-      if @to.nil?
-        invalid_properties.push('invalid value for "to", to cannot be nil.')
+      if @inbox.nil?
+        invalid_properties.push('invalid value for "inbox", inbox cannot be nil.')
       end
 
       invalid_properties
@@ -192,53 +137,42 @@ module Boundry
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @id.nil?
-      return false if @direction.nil?
-      direction_validator = EnumAttributeValidator.new('String', ["inbound", "outbound"])
-      return false unless direction_validator.valid?(@direction)
-      return false if @from.nil?
-      return false if @to.nil?
+      return false if @source.nil?
+      source_validator = EnumAttributeValidator.new('String', ["api", "dashboard", "agent", "system"])
+      return false unless source_validator.valid?(@source)
+      return false if @inbox_id.nil?
+      return false if @inbox.nil?
       true
     end
 
-    # Custom attribute writer method with validation
-    # @param [Object] id Value to be assigned
-    def id=(id)
-      if id.nil?
-        fail ArgumentError, 'id cannot be nil'
-      end
-
-      @id = id
-    end
-
     # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] direction Object to be assigned
-    def direction=(direction)
-      validator = EnumAttributeValidator.new('String', ["inbound", "outbound"])
-      unless validator.valid?(direction)
-        fail ArgumentError, "invalid value for \"direction\", must be one of #{validator.allowable_values}."
+    # @param [Object] source Object to be assigned
+    def source=(source)
+      validator = EnumAttributeValidator.new('String', ["api", "dashboard", "agent", "system"])
+      unless validator.valid?(source)
+        fail ArgumentError, "invalid value for \"source\", must be one of #{validator.allowable_values}."
       end
-      @direction = direction
+      @source = source
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] from Value to be assigned
-    def from=(from)
-      if from.nil?
-        fail ArgumentError, 'from cannot be nil'
+    # @param [Object] inbox_id Value to be assigned
+    def inbox_id=(inbox_id)
+      if inbox_id.nil?
+        fail ArgumentError, 'inbox_id cannot be nil'
       end
 
-      @from = from
+      @inbox_id = inbox_id
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] to Value to be assigned
-    def to=(to)
-      if to.nil?
-        fail ArgumentError, 'to cannot be nil'
+    # @param [Object] inbox Value to be assigned
+    def inbox=(inbox)
+      if inbox.nil?
+        fail ArgumentError, 'inbox cannot be nil'
       end
 
-      @to = to
+      @inbox = inbox
     end
 
     # Checks equality by comparing each attribute.
@@ -246,14 +180,9 @@ module Boundry
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          id == o.id &&
-          direction == o.direction &&
-          from == o.from &&
-          to == o.to &&
-          subject == o.subject &&
-          message_id == o.message_id &&
-          in_reply_to == o.in_reply_to &&
-          created_at == o.created_at
+          source == o.source &&
+          inbox_id == o.inbox_id &&
+          inbox == o.inbox
     end
 
     # @see the `==` method
@@ -265,7 +194,7 @@ module Boundry
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, direction, from, to, subject, message_id, in_reply_to, created_at].hash
+      [source, inbox_id, inbox].hash
     end
 
     # Builds the object from hash
